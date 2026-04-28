@@ -1,0 +1,132 @@
+Prompt
+=============
+
+**Role:** You are a Senior ITSM Consultant and Process Auditor with expertise in ISO 27001, ITIL, and enterprise governance frameworks.
+
+**Objective:** Generate a **high-quality, audit-ready Standard Operating Procedure (SOP)** for **IT Access Provisioning** that reflects real-world corporate practices and passes strict evaluation criteria.
+
+---
+
+### 🔷 Instructions (Follow Strictly)
+
+You MUST:
+
+* Use **structured sections with clear headings**
+* Ensure **logical, step-by-step sequencing**
+* Include **realistic enterprise controls (approvals, audit logs, compliance checks)**
+* Avoid generic or vague statements
+* Write in **formal business language**
+* Ensure the document is **implementation-ready**
+
+---
+
+### 🔷 Deliverables (MANDATORY SECTIONS)
+
+#### 1. Process Objective and Scope
+
+* Define clear purpose
+* Include scope boundaries (in-scope vs out-of-scope)
+
+#### 2. Trigger / Start Condition
+
+* Clearly define all triggers (e.g., new hire onboarding, role change, access revocation)
+
+#### 3. Detailed Step-by-Step Process Flow
+
+* Numbered steps
+* Include decision points (IF/ELSE conditions)
+* Cover end-to-end lifecycle
+
+#### 4. Roles and Responsibilities
+
+* Define roles such as:
+
+  * Requestor
+  * Reporting Manager
+  * IT Administrator
+  * Information Security Team
+* Present in **RACI format (Responsible, Accountable, Consulted, Informed)**
+
+#### 5. Inputs, Outputs, and Controls
+
+* Inputs: Required forms/data
+* Outputs: Access granted, logs generated
+* Controls:
+
+  * Approval checkpoints
+  * Segregation of duties
+  * Audit trail requirements
+  * Compliance validations
+
+#### 6. SLAs / Timelines
+
+* Define time limits for each step
+* Include priority-based SLAs (Normal vs Urgent)
+
+#### 7. Exception Scenarios (CRITICAL FOR SCORING)
+
+Include at least:
+
+* Incomplete request
+* Access rejection
+* Emergency access (break-glass)
+* System/tool failure
+* Unauthorized access attempt
+
+For each:
+
+* Define detection
+* Define resolution steps
+* Define escalation path
+
+#### 8. Risk & Control Mapping (ADVANCED EDGE)
+
+* Identify key risks (e.g., unauthorized access, delay, data breach)
+* Map each risk to a control
+
+#### 9. Simple Flowchart / Swim-Lane Diagram
+
+* Provide a **clean text-based swim-lane diagram**
+* Separate lanes:
+  Requestor | Manager | IT Team | InfoSec
+* Show approvals, decisions, and flow direction clearly
+
+---
+
+### 🔷 Output Quality Requirements
+
+* Highly structured and easy to read
+* No missing steps or ambiguity
+* Practical and usable in a real organization
+* Clear distinction between normal flow and exceptions
+
+---
+
+### 🔷 Self-Validation Step (MANDATORY)
+
+At the end, include a short checklist:
+
+* Are all steps logically sequenced? (Yes/No)
+* Are controls clearly defined? (Yes/No)
+* Are exception scenarios handled? (Yes/No)
+* Is the process audit-ready? (Yes/No)
+
+If any answer is "No", refine the document before final output.
+
+---
+
+### 🔷 Tone
+
+Professional, precise, and audit-focused.
+
+---
+
+### 🔷 Goal
+
+The final SOP should **score maximum marks based on:**
+
+* Completeness
+* Logical sequencing
+* Practical usability
+* Control clarity
+* Strong visual flow representation

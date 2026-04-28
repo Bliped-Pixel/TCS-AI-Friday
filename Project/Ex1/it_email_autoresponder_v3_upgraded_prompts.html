@@ -1,0 +1,439 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --navy:#0f1b2d;--navy-2:#162032;--navy-3:#1e2d42;--navy-4:#263650;
+    --accent:#3b82f6;--accent-dim:#1d4ed8;--accent-glow:rgba(59,130,246,0.15);
+    --green:#10b981;--green-dim:rgba(16,185,129,0.15);
+    --red:#ef4444;--red-dim:rgba(239,68,68,0.1);
+    --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.1);
+    --text:#e2e8f0;--text-muted:#94a3b8;--text-dim:#64748b;
+    --border:rgba(255,255,255,0.07);--border-active:rgba(59,130,246,0.4);
+    --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  }
+  body{font-family:var(--font);background:var(--navy);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6;}
+  .shell{display:grid;grid-template-columns:230px 1fr;grid-template-rows:52px 1fr;height:100vh;min-height:600px;}
+  .topbar{grid-column:1/-1;background:var(--navy-2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:12px;}
+  .topbar-logo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;}
+  .logo-icon{width:28px;height:28px;background:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;}
+  .chips{display:flex;gap:6px;margin-left:auto;align-items:center;}
+  .chip{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text-muted);background:var(--navy-3);font-family:var(--mono);}
+  .chip.green{border-color:rgba(16,185,129,0.3);color:var(--green);background:var(--green-dim);}
+  .chip.amber{border-color:rgba(245,158,11,0.3);color:var(--amber);background:var(--amber-dim);}
+  .sidebar{background:var(--navy-2);border-right:1px solid var(--border);padding:16px 0;overflow-y:auto;}
+  .sidebar-section{padding:0 12px;margin-bottom:20px;}
+  .sidebar-label{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);padding:0 8px;margin-bottom:6px;}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--text-muted);transition:all 0.15s;border:1px solid transparent;}
+  .nav-item:hover{background:var(--navy-3);color:var(--text);}
+  .nav-item.active{background:var(--accent-glow);color:var(--accent);border-color:var(--border-active);}
+  .nav-icon{width:16px;height:16px;flex-shrink:0;opacity:0.7;}
+  .nav-item.active .nav-icon{opacity:1;}
+  .badge{margin-left:auto;font-size:10px;background:var(--accent);color:#fff;border-radius:10px;padding:1px 6px;font-family:var(--mono);}
+  .main{display:flex;flex-direction:column;overflow:hidden;}
+  .main-header{padding:16px 24px 12px;border-bottom:1px solid var(--border);}
+  .main-header h1{font-size:15px;font-weight:500;}
+  .main-header p{font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .content{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px;}
+  .card{background:var(--navy-2);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .card-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--text-muted);}
+  .step-dot{width:20px;height:20px;border-radius:50%;background:var(--navy-4);border:1px solid var(--border-active);color:var(--accent);font-size:10px;font-weight:500;font-family:var(--mono);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .card-body{padding:16px;}
+  .key-input-wrap{display:flex;gap:8px;align-items:center;}
+  .key-input-wrap input{flex:1;background:var(--navy-3);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:12px;padding:7px 10px;outline:none;}
+  .key-input-wrap input:focus{border-color:var(--border-active);}
+  .save-btn{background:var(--navy-4);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:12px;padding:7px 14px;cursor:pointer;transition:background 0.15s;white-space:nowrap;}
+  .save-btn:hover{background:var(--accent-glow);border-color:var(--border-active);color:var(--accent);}
+  .prompt-area{background:var(--navy-3);border:1px solid var(--border);border-radius:6px;display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 12px;transition:border-color 0.15s;}
+  .prompt-area:focus-within{border-color:var(--border-active);}
+  .prompt-area textarea{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:var(--font);font-size:13px;resize:none;min-height:36px;max-height:100px;line-height:1.5;padding:0;}
+  .prompt-area textarea::placeholder{color:var(--text-dim);}
+  .send-btn{background:var(--accent);border:none;border-radius:6px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s,transform 0.1s;}
+  .send-btn:hover{background:var(--accent-dim);}
+  .send-btn:active{transform:scale(0.95);}
+  .send-btn:disabled{background:var(--navy-4);cursor:not-allowed;opacity:0.5;}
+  .tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .tag{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--navy-4);border:1px solid var(--border);color:var(--text-muted);font-family:var(--mono);cursor:pointer;transition:all 0.1s;}
+  .tag:hover{border-color:var(--border-active);color:var(--accent);background:var(--accent-glow);}
+  .email-thread{display:flex;flex-direction:column;gap:0;}
+  .email-block{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:4px;}
+  .email-block.escalation{border-color:rgba(239,68,68,0.25);}
+  .email-block.response{border-color:rgba(16,185,129,0.25);}
+  .email-header-bar{padding:10px 14px;display:flex;align-items:center;gap:10px;}
+  .email-header-bar.escalation{background:rgba(239,68,68,0.08);border-bottom:1px solid rgba(239,68,68,0.15);}
+  .email-header-bar.response{background:rgba(16,185,129,0.08);border-bottom:1px solid rgba(16,185,129,0.15);}
+  .email-type-badge{font-size:10px;font-weight:500;font-family:var(--mono);padding:2px 8px;border-radius:20px;}
+  .badge-escalation{background:var(--red-dim);color:var(--red);border:1px solid rgba(239,68,68,0.3);}
+  .badge-response{background:var(--green-dim);color:var(--green);border:1px solid rgba(16,185,129,0.3);}
+  .copy-btn{margin-left:auto;background:transparent;border:1px solid var(--border);border-radius:5px;color:var(--text-dim);font-size:11px;font-family:var(--font);padding:3px 10px;cursor:pointer;transition:all 0.15s;}
+  .copy-btn:hover{border-color:var(--border-active);color:var(--accent);}
+  .email-meta{padding:8px 14px;border-bottom:1px solid var(--border);background:var(--navy-3);}
+  .email-meta-row{display:flex;gap:8px;font-size:11px;padding:1px 0;}
+  .meta-key{color:var(--text-dim);width:36px;flex-shrink:0;font-family:var(--mono);}
+  .meta-val{color:var(--text-muted);}
+  .meta-val.bold{color:var(--text);font-weight:500;}
+  .email-body-area{padding:14px 16px;font-size:13px;color:var(--text);line-height:1.8;white-space:pre-wrap;background:var(--navy-2);min-height:80px;}
+  .skeleton-line{height:11px;background:var(--navy-4);border-radius:4px;margin-bottom:8px;animation:shimmer 1.2s ease-in-out infinite;}
+  @keyframes shimmer{0%,100%{opacity:0.4;}50%{opacity:0.8;}}
+  .arrow-connector{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--text-dim);font-size:11px;padding:6px 0;}
+  .arrow-line{flex:1;height:1px;background:var(--border);max-width:80px;}
+  .arrow-badge{font-size:10px;padding:2px 10px;border-radius:20px;background:var(--accent-glow);border:1px solid var(--border-active);color:var(--accent);font-family:var(--mono);}
+  .status-bar{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-dim);font-family:var(--mono);}
+  .status-dot{width:6px;height:6px;border-radius:50%;background:var(--text-dim);flex-shrink:0;}
+  .status-dot.active{background:var(--green);animation:pulse 1.2s infinite;}
+  .status-dot.done{background:var(--green);}
+  .status-dot.error{background:var(--red);}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  .error-box{background:var(--red-dim);border:1px solid rgba(239,68,68,0.25);border-radius:6px;padding:10px 12px;font-size:12px;color:#f87171;font-family:var(--mono);display:none;}
+  .model-select{background:var(--navy-3);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:12px;padding:7px 10px;outline:none;cursor:pointer;width:100%;}
+  .model-select:focus{border-color:var(--border-active);}
+  .progress-steps{display:flex;flex-direction:column;gap:4px;padding:8px 0;}
+  .progress-step{display:flex;align-items:center;gap:8px;font-size:11px;font-family:var(--mono);}
+  .progress-step-dot{width:8px;height:8px;border-radius:50%;background:var(--navy-4);border:1px solid var(--border);flex-shrink:0;}
+  .progress-step-dot.active{background:var(--amber);border-color:var(--amber);animation:pulse 1.2s infinite;}
+  .progress-step-dot.done{background:var(--green);border-color:var(--green);}
+  .progress-step-dot.wait{background:var(--navy-4);border-color:var(--border);}
+  .progress-step-label{color:var(--text-dim);}
+  .progress-step-label.active{color:var(--amber);}
+  .progress-step-label.done{color:var(--green);}
+</style>
+
+<h2 class="sr-only">IT Email Auto-Responder — generates a realistic escalation email and a senior IT leader response using Gemini AI</h2>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="logo-icon">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      IT Mail AI
+    </div>
+    <div class="chips">
+      <span class="chip" id="model-chip">gemini-2.5-flash</span>
+      <span class="chip amber" id="api-status-chip">● awaiting key</span>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Mailbox</div>
+      <div class="nav-item active">
+        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Inbox <span class="badge">1</span>
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+        Sent
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        Escalations
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Persona</div>
+      <div style="padding:10px;background:var(--navy-3);border-radius:8px;border:1px solid var(--border);">
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px;">Alex Rivera</div>
+        <div style="font-size:11px;color:var(--text-muted);line-height:1.5;">IT Service Delivery Manager</div>
+        <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+        <div style="font-size:10px;color:var(--green);font-family:var(--mono);">● senior leader persona</div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Model</div>
+      <select class="model-select" id="model-picker" onchange="updateModelChip()">
+        <option value="gemini-2.5-flash">2.5 Flash (recommended)</option>
+        <option value="gemini-2.5-flash-lite">2.5 Flash-Lite (faster)</option>
+        <option value="gemini-2.5-pro">2.5 Pro (powerful)</option>
+      </select>
+    </div>
+    <div class="sidebar-section" id="progress-section" style="display:none;">
+      <div class="sidebar-label">Progress</div>
+      <div class="progress-steps">
+        <div class="progress-step"><div class="progress-step-dot" id="p1-dot"></div><span class="progress-step-label" id="p1-lbl">generating escalation</span></div>
+        <div class="progress-step"><div class="progress-step-dot" id="p2-dot"></div><span class="progress-step-label" id="p2-lbl">generating IT reply</span></div>
+        <div class="progress-step"><div class="progress-step-dot" id="p3-dot"></div><span class="progress-step-label" id="p3-lbl">rendering thread</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="main-header">
+      <h1>Escalation email thread demo</h1>
+      <p>Generates a realistic senior-leader escalation and a composed IT manager response</p>
+    </div>
+    <div class="content">
+
+      <div class="card">
+        <div class="card-header"><div class="step-dot">0</div> Gemini API Key</div>
+        <div class="card-body">
+          <div class="key-input-wrap">
+            <input type="password" id="api-key-input" placeholder="Paste your Gemini API key (AIza...)" value="AIzaSyBE0q7B_Ng43fyQAPOr5XwE_wB2tLuYfOw"/>
+            <button class="save-btn" onclick="saveKey()">Save Key</button>
+          </div>
+          <div style="font-size:11px;color:var(--text-dim);margin-top:6px;">
+            Free key at <span style="color:var(--accent);cursor:pointer;" onclick="openLink('https://aistudio.google.com/app/apikey')">aistudio.google.com</span>
+          </div>
+          <div class="error-box" id="key-error">Please enter a Gemini API key first.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="step-dot">1</div> Describe the IT issue to escalate</div>
+        <div class="card-body">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">What business-critical IT problem has been unresolved for days?</div>
+          <div class="prompt-area">
+            <textarea id="prompt-input" rows="2" placeholder="e.g. No access to the data analytics platform needed for a Board presentation in 2 days..."></textarea>
+            <button class="send-btn" id="gen-btn" onclick="generateThread()">
+              <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </div>
+          <div class="tag-row">
+            <span class="tag" onclick="setPrompt('No access to analytics platform, Board presentation in 2 days, blocked for 5 days')">Analytics access blocked</span>
+            <span class="tag" onclick="setPrompt('Critical ERP system down, sales team cannot process orders for 3 days')">ERP system down</span>
+            <span class="tag" onclick="setPrompt('Remote access VPN failing for entire engineering team, sprint delivery at risk')">VPN blocking sprint</span>
+            <span class="tag" onclick="setPrompt('Email server outage affecting client communications for 4 days, contracts at risk')">Email outage</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="thread-section" style="display:none;flex-direction:column;gap:8px;">
+
+        <div class="email-block escalation" id="escalation-block">
+          <div class="email-header-bar escalation">
+            <span class="email-type-badge badge-escalation">escalation</span>
+            <span style="font-size:11px;color:var(--text-dim);margin-left:4px;">Sarah Chen → Head of IT</span>
+            <button class="copy-btn" onclick="copyText('escalation-body')">Copy</button>
+          </div>
+          <div class="email-meta" id="esc-meta">
+            <div class="email-meta-row"><span class="meta-key">From:</span><span class="meta-val">Sarah Chen, Marketing Director &lt;s.chen@company.com&gt;</span></div>
+            <div class="email-meta-row"><span class="meta-key">To:</span><span class="meta-val">Head of IT</span></div>
+            <div class="email-meta-row"><span class="meta-key">Cc:</span><span class="meta-val">David Patel (CFO); Rachel Kim (COO)</span></div>
+            <div class="email-meta-row"><span class="meta-key">Subj:</span><span class="meta-val bold" id="esc-subject">—</span></div>
+            <div class="email-meta-row"><span class="meta-key">Date:</span><span class="meta-val" id="esc-date">—</span></div>
+          </div>
+          <div class="email-body-area" id="escalation-body">
+            <div class="skeleton-line" style="width:75%"></div>
+            <div class="skeleton-line" style="width:90%"></div>
+            <div class="skeleton-line" style="width:60%"></div>
+            <div class="skeleton-line" style="width:85%"></div>
+            <div class="skeleton-line" style="width:50%"></div>
+          </div>
+        </div>
+
+        <div class="arrow-connector">
+          <div class="arrow-line"></div>
+          <span class="arrow-badge">⚡ AI generating reply</span>
+          <div class="arrow-line"></div>
+        </div>
+
+        <div class="email-block response" id="response-block">
+          <div class="email-header-bar response">
+            <span class="email-type-badge badge-response">IT response</span>
+            <span style="font-size:11px;color:var(--text-dim);margin-left:4px;">Alex Rivera → Sarah Chen</span>
+            <button class="copy-btn" onclick="copyText('reply-body')">Copy</button>
+          </div>
+          <div class="email-meta">
+            <div class="email-meta-row"><span class="meta-key">From:</span><span class="meta-val">Alex Rivera, IT Service Delivery Manager &lt;a.rivera@company.com&gt;</span></div>
+            <div class="email-meta-row"><span class="meta-key">To:</span><span class="meta-val">Sarah Chen &lt;s.chen@company.com&gt;</span></div>
+            <div class="email-meta-row"><span class="meta-key">Cc:</span><span class="meta-val">David Patel (CFO); Rachel Kim (COO); Head of IT</span></div>
+            <div class="email-meta-row"><span class="meta-key">Subj:</span><span class="meta-val bold" id="rep-subject">—</span></div>
+            <div class="email-meta-row"><span class="meta-key">Date:</span><span class="meta-val" id="rep-date">—</span></div>
+          </div>
+          <div class="email-body-area" id="reply-body">
+            <div class="skeleton-line" style="width:65%"></div>
+            <div class="skeleton-line" style="width:88%"></div>
+            <div class="skeleton-line" style="width:72%"></div>
+            <div class="skeleton-line" style="width:95%"></div>
+            <div class="skeleton-line" style="width:55%"></div>
+            <div class="skeleton-line" style="width:80%"></div>
+          </div>
+        </div>
+
+        <div class="status-bar" style="padding-top:4px;">
+          <div class="status-dot" id="status-dot"></div>
+          <span id="status-text">Generating...</span>
+        </div>
+      </div>
+
+      <div class="error-box" id="main-error"></div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  let apiKey = '';
+
+  function updateModelChip() {
+    document.getElementById('model-chip').textContent = document.getElementById('model-picker').value;
+  }
+
+  function saveKey() {
+    const v = document.getElementById('api-key-input').value.trim();
+    if (!v) return;
+    apiKey = v;
+    document.getElementById('api-status-chip').textContent = '● key saved';
+    document.getElementById('api-status-chip').className = 'chip green';
+    document.getElementById('key-error').style.display = 'none';
+  }
+
+  function setPrompt(t) { document.getElementById('prompt-input').value = t; document.getElementById('prompt-input').focus(); }
+  function copyText(id) { navigator.clipboard.writeText(document.getElementById(id).innerText).catch(() => {}); }
+
+  function setStatus(msg, state) {
+    document.getElementById('status-text').textContent = msg;
+    const d = document.getElementById('status-dot');
+    d.className = 'status-dot' + (state === 'active' ? ' active' : state === 'done' ? ' done' : state === 'error' ? ' error' : '');
+  }
+
+  function setProgress(step) {
+    const states = ['p1','p2','p3'];
+    states.forEach((id, i) => {
+      const dot = document.getElementById(id+'-dot');
+      const lbl = document.getElementById(id+'-lbl');
+      if (i < step) { dot.className='progress-step-dot done'; lbl.className='progress-step-label done'; }
+      else if (i === step) { dot.className='progress-step-dot active'; lbl.className='progress-step-label active'; }
+      else { dot.className='progress-step-dot wait'; lbl.className='progress-step-label'; }
+    });
+  }
+
+  function showSkeletons() {
+    document.getElementById('escalation-body').innerHTML = `<div class="skeleton-line" style="width:75%"></div><div class="skeleton-line" style="width:90%"></div><div class="skeleton-line" style="width:60%"></div><div class="skeleton-line" style="width:85%"></div><div class="skeleton-line" style="width:50%"></div>`;
+    document.getElementById('reply-body').innerHTML = `<div class="skeleton-line" style="width:65%"></div><div class="skeleton-line" style="width:88%"></div><div class="skeleton-line" style="width:72%"></div><div class="skeleton-line" style="width:95%"></div><div class="skeleton-line" style="width:55%"></div><div class="skeleton-line" style="width:80%"></div>`;
+    document.getElementById('esc-subject').textContent = '—';
+    document.getElementById('esc-date').textContent = '—';
+    document.getElementById('rep-subject').textContent = '—';
+    document.getElementById('rep-date').textContent = '—';
+  }
+
+  async function callGemini(promptText) {
+    const model = document.getElementById('model-picker').value;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { temperature: 1.0, maxOutputTokens: 1200 }
+      })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || `API error ${res.status}`);
+    }
+    const data = await res.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!text) throw new Error('Empty response from Gemini');
+    return text;
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return d.toLocaleDateString('en-GB', {weekday:'short',day:'2-digit',month:'short',year:'numeric'}) + ', ' + d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  }
+
+  function replyDateStr() {
+    const d = new Date(Date.now() + 18*60000);
+    return d.toLocaleDateString('en-GB', {weekday:'short',day:'2-digit',month:'short',year:'numeric'}) + ', ' + d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  }
+
+  async function generateThread() {
+    const issue = document.getElementById('prompt-input').value.trim();
+    if (!issue) return;
+    if (!apiKey) { document.getElementById('key-error').style.display = 'block'; return; }
+
+    document.getElementById('key-error').style.display = 'none';
+    document.getElementById('main-error').style.display = 'none';
+    document.getElementById('gen-btn').disabled = true;
+    document.getElementById('progress-section').style.display = 'block';
+    const sec = document.getElementById('thread-section');
+    sec.style.display = 'flex';
+    showSkeletons();
+    setStatus('Generating escalation email...', 'active');
+    setProgress(0);
+
+    try {
+      const now = todayStr();
+
+      const escalationPrompt = `You are Sarah Chen, Marketing Director. You are writing an urgent escalation email to the Head of IT about this unresolved issue: "${issue}". This has been going on for 5 days and a Board presentation is at risk in 48 hours.
+
+Tone requirements:
+- Professional but clearly frustrated and under high pressure
+- Direct, concise, and business-focused — no unnecessary politeness or fluff
+- Convey urgency and seriousness without becoming emotional or rude
+- Highlight the 5-day delay, the specific business risk to the Board presentation, and the operational impact on the team
+- Use subtle but firm accountability language — implied criticism of the delay and lack of progress
+- End with a clear, direct call for immediate action
+- CC: CFO (David Patel) and COO (Rachel Kim)
+- Sound like a real senior leader who has been patient but is now escalating because the business is at risk
+
+Output ONLY a JSON object — no markdown, no backticks, no extra text:
+{"subject":"<email subject line>","body":"<full email body using \\n for line breaks, no email headers inside the body>"}`;
+
+      const escRaw = await callGemini(escalationPrompt);
+      const escClean = escRaw.replace(/```json|```/g, '').trim();
+      const escMatch = escClean.match(/\{[\s\S]*\}/);
+      if (!escMatch) throw new Error('Could not parse escalation email response');
+      const escData = JSON.parse(escMatch[0]);
+
+      document.getElementById('esc-subject').textContent = escData.subject;
+      document.getElementById('esc-date').textContent = now;
+      document.getElementById('escalation-body').textContent = escData.body;
+      setProgress(1);
+      setStatus('Generating IT response...', 'active');
+
+      const replyPrompt = `You are Alex Rivera, IT Service Delivery Manager — an experienced, mature leader. You are replying to this escalation email from Sarah Chen (Marketing Director), who has CC'd the CFO and COO.
+
+The issue is: "${issue}" — unresolved for 5 days, with a Board presentation at risk in 48 hours.
+
+Sarah's escalation email subject was: "${escData.subject}"
+Sarah's escalation email body:
+${escData.body}
+
+Tone requirements:
+- Calm, confident, and authoritative — not defensive
+- Demonstrate strong ownership and emotional intelligence
+- Sound human and personally accountable — not robotic or templated
+- De-escalate effectively while maintaining credibility
+
+Your response MUST include:
+1. IMMEDIATE LEAPFROG SOLUTION: Offer a concrete temporary workaround (emergency trial license, temporary elevated access, manual data pull, or equivalent) with a specific aggressive timeline (within the next 2-4 hours)
+2. EMPATHY + OWNERSHIP: Acknowledge the urgency, the business impact, and the frustration. Take clear personal responsibility for the process failure — not just the team's
+3. ROOT CAUSE + PREVENTION: Briefly identify the root issue (e.g. ambiguity in budget/licensing ownership between departments) and propose a concrete follow-up meeting next week with defined owners to prevent recurrence
+4. LEADERSHIP PRESENCE: Project composure and forward momentum — focus on solutions and partnership
+
+Do NOT over-apologise. Do NOT use generic corporate speak. Sound like a seasoned professional who knows how to take ownership and move fast.
+
+Output ONLY a JSON object — no markdown, no backticks:
+{"subject":"<reply subject, starting with Re:>","body":"<full reply body using \\n for line breaks, no email headers inside the body>"}`;
+
+      const repRaw = await callGemini(replyPrompt);
+      const repClean = repRaw.replace(/```json|```/g, '').trim();
+      const repMatch = repClean.match(/\{[\s\S]*\}/);
+      if (!repMatch) throw new Error('Could not parse reply email response');
+      const repData = JSON.parse(repMatch[0]);
+
+      setProgress(2);
+      document.getElementById('rep-subject').textContent = repData.subject;
+      document.getElementById('rep-date').textContent = replyDateStr();
+      document.getElementById('reply-body').textContent = repData.body;
+      setProgress(3);
+      setStatus('Thread complete — escalation + IT response generated', 'done');
+
+    } catch (err) {
+      const eb = document.getElementById('main-error');
+      eb.textContent = 'Error: ' + err.message;
+      eb.style.display = 'block';
+      setStatus('Error occurred', 'error');
+      sec.style.display = 'none';
+      document.getElementById('progress-section').style.display = 'none';
+    } finally {
+      document.getElementById('gen-btn').disabled = false;
+    }
+  }
+
+  document.getElementById('prompt-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); generateThread(); }
+  });
+</script>

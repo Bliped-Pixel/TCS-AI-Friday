@@ -1,0 +1,100 @@
+================================================================================
+INTERNAL IT — SUPPORTING EMAIL & MESSAGE SNIPPETS
+Week: April 21–25, 2026
+================================================================================
+
+--------------------------------------------------------------------------------
+SNIPPET 1 | FROM: Sunita Mehta | TO: IT Helpdesk | DATE: April 24, 2026
+SUBJECT: Re: INC-1002 — VPN Access Still Pending
+--------------------------------------------------------------------------------
+Hi Team,
+
+I raised the VPN access request on Monday morning and I still haven't received
+access as of Thursday. I was told this is waiting on my manager's approval, but
+my manager says he never received the approval email. I have a client deliverable
+due Friday morning and I urgently need remote access to complete it.
+
+Can someone escalate this? This is the third time I've had access issues this
+quarter. My productivity is severely impacted every time this happens.
+
+Regards,
+Sunita Mehta | Senior Analyst, Client Services
+
+--------------------------------------------------------------------------------
+SNIPPET 2 | FROM: Anjali Singh | TO: IT Manager | DATE: April 23, 2026
+SUBJECT: Laptop Replacement (INC-1003) — Still No Update
+--------------------------------------------------------------------------------
+Hi,
+
+My laptop has been completely non-functional since Tuesday. I raised the
+replacement request (INC-1003) and was told inventory is out of stock. I am
+currently sharing a desk with a colleague and working off their machine, which
+is not sustainable.
+
+Is there any workaround available? Can we borrow a spare device? I have
+project reviews scheduled next week and need a working machine by Monday.
+
+Please advise urgently.
+Anjali Singh | Project Manager, Delivery
+
+--------------------------------------------------------------------------------
+SNIPPET 3 | FROM: Facilities IT | TO: Network Team (Internal Chat)
+DATE: April 25, 2026 | CHANNEL: #it-incidents (Slack)
+--------------------------------------------------------------------------------
+Team — FYI, the Wi-Fi in Meeting Room B has been dropping intermittently
+since this morning. We've rebooted the access point twice but it's not
+helping. This room is booked for leadership reviews Monday and Tuesday next
+week. I've escalated to the vendor (Cisco TAC) but they haven't responded yet.
+
+Flagging this as high-priority — if this isn't resolved by EOD Monday, we'll
+need to arrange a fallback room for the leadership sessions. Please loop in
+the network lead.
+
+— Raj (Facilities IT)
+
+--------------------------------------------------------------------------------
+SNIPPET 4 | FROM: Vijay Sharma | TO: IT Helpdesk | DATE: April 24, 2026
+SUBJECT: INC-1009 — AutoCAD License Approval Delay
+--------------------------------------------------------------------------------
+Hello,
+
+My AutoCAD license request has been pending since Wednesday. I understand
+Finance approval is needed, but I have a critical design deliverable due
+next Wednesday and I cannot start work without the license.
+
+My team lead has already sent approval but I was informed that Finance needs
+to raise a separate PO for this. This process seems unnecessarily long for a
+standard software tool. Is there a faster path for urgent license requests?
+
+Please help.
+Vijay Sharma | Senior Design Engineer
+
+--------------------------------------------------------------------------------
+SNIPPET 5 | FROM: IT Manager (Kiran Bhat) | TO: IT Team | DATE: April 25, 2026
+SUBJECT: Weekly Escalations — Please Prioritize Monday
+--------------------------------------------------------------------------------
+Team,
+
+A few things need your attention first thing Monday:
+
+1. INC-1003 (Anjali laptop) — Explore loaner devices from the reserve pool.
+   If none available, coordinate with procurement for an emergency order.
+
+2. INC-1016 (Meeting Room B Wi-Fi) — Leadership uses that room Mon/Tue.
+   This is our top network priority. Chase Cisco TAC over weekend if needed.
+   Have a backup AV/connectivity plan ready.
+
+3. INC-1007 (SharePoint permissions) — L2 approver has been unresponsive
+   for 3 days. Escalate directly to dept head and CC me.
+
+4. Review all access provisioning tickets where approval flows have stalled
+   — we had 3 SLA breaches this week from approval delays alone. We need to
+   look at automating the approval trigger emails.
+
+Please send me status updates by 10 AM Monday.
+
+— Kiran Bhat | IT Manager
+
+================================================================================
+END OF SNIPPETS
+================================================================================

@@ -1,0 +1,84 @@
+MEETING TRANSCRIPT
+Title: New Employee Laptop Setup — IT Onboarding Session
+Date: Monday, 28 April 2025
+Time: 10:00 AM – 10:42 AM IST
+Platform: Microsoft Teams
+Session Type: Live walkthrough
+
+ATTENDEES
+
+Rohan Verma — IT Support Specialist (Facilitator)
+Meera Iyer — New Employee, Marketing Executive (New Joiner)
+Karthik Nambiar — IT Helpdesk Coordinator (Support & Documentation)
+
+
+[10:00 AM] — Session begins
+Rohan Verma: Good morning, everyone. I am Rohan from the IT Support team. This session is specifically for new joiners to walk through the end-to-end process of setting up your company laptop. Meera, welcome aboard — this session is primarily for you, and Karthik is here to assist and take notes for the helpdesk runbook. Shall we get started?
+Meera Iyer: Good morning, Rohan. Yes, absolutely. I have the laptop right here in front of me — it arrived this morning. It is still sealed in the box.
+Karthik Nambiar: Good morning. I am ready on my end. I have the setup checklist document open and I will be noting down any updates or gaps as we go through the session.
+Rohan Verma: Perfect. Let us begin. Before you open the box, there is one important step. Every company device has an asset tag — a white sticker with a barcode and an asset number, usually affixed to the bottom of the machine. Once you unbox it, the first thing you must do is locate that tag and note down the asset number. Do not power on the machine until you have confirmed the tag is present.
+Meera Iyer: Understood. I am opening the box now. All right — I can see the laptop. Let me turn it over. Yes, I can see a white sticker at the bottom. It reads A-2025-0184.
+Rohan Verma: Good. Please log that number in the IT Helpdesk Portal — go to portal.it.company.com, sign in with your temporary credentials from your offer letter, and navigate to Assets, then New Device Registration. Enter the asset number there. This registers the device under your name in our system.
+Meera Iyer: Okay, I have the portal open. Entering the asset number now. Done — it says "Registration Successful."
+Karthik Nambiar: Rohan, should she also photograph the asset tag and attach it to the registration entry? We had a case last month where the sticker came off and there was a dispute over ownership.
+Rohan Verma: That is a very good point, Karthik. Yes, Meera — please take a clear photo of the tag with your phone and upload it as an attachment on that same registration page. It is under the Attachments section on the right side. Going forward, Karthik, let us add that as a mandatory step in the checklist.
+Karthik Nambiar: Noted. I am updating the runbook now.
+
+[10:09 AM] — First boot and domain join
+Rohan Verma: All right. Now you may power on the laptop. Press the power button and let it go through the initial boot sequence. Do not rush through any screen — read each option carefully before clicking. When it asks you how you would like to set it up, you will see two options. One will say "Set up for personal use" and the other will say "Set up for an organisation." You must select "Set up for an organisation." This is very important — selecting personal use will not connect the device to our company network.
+Meera Iyer: The laptop is on. I can see the setup screen now. Selecting "Set up for an organisation." It is asking for an email address.
+Rohan Verma: Enter your official company email address — the one that was shared with you in your onboarding email. That will be your primary login credential for everything going forward.
+Meera Iyer: I have entered it. It is now showing a screen that says "Joining your organisation's network." There is a loading circle.
+Rohan Verma: That is the device connecting to our Azure Active Directory and joining the company domain. This typically takes between two and four minutes. Please do not click anything or close the lid during this process.
+Meera Iyer: All right. I will wait.
+Karthik Nambiar: Rohan, what should she do if this step fails? We get tickets about this fairly regularly — some users are on a home network and the domain join does not complete.
+Rohan Verma: Good question. Domain join requires either a direct connection to the corporate network — meaning you are physically in the office — or a pre-configured network token that IT can provision for remote setups. Meera, since you are in the office today, this should complete without any issue. If anyone is doing this from home, they need to raise a ticket under the category "Remote Device Provisioning" before their first day and we will issue a token. Karthik, that process is already documented in the helpdesk SOP under Section 4B, but please ensure it is cross-referenced in the new joiner checklist as well.
+Karthik Nambiar: Will do. Adding that reference now.
+Meera Iyer: The screen has changed. It now says "You are all set. Your device has been added to your organisation." It is asking me to set a PIN.
+Rohan Verma: Yes. Set a PIN of at least eight digits. Do not use your date of birth or a simple repeating sequence — our policy requires that PINs pass a complexity check. Once done, it will complete the setup and take you to the Windows desktop.
+
+[10:18 AM] — Mandatory software installation
+Rohan Verma: Welcome to the desktop, Meera. Now we will install all mandatory software. Open the Microsoft Edge browser — it will be pinned to the taskbar — and navigate to portal.internal. This is our internal software distribution portal. It is only accessible when you are on the company network or connected via VPN.
+Meera Iyer: I have the portal open. I can see a list of applications. There are quite a few here.
+Rohan Verma: The ones marked with a red asterisk are mandatory for all employees. You will see Trend Micro Antivirus, Microsoft Office 365, Slack, and Zoom. Click the button that says "Install All Mandatory Apps." The portal will queue all of them and install them one by one automatically. This process takes approximately fifteen to twenty minutes. Do not restart the machine or close the browser during this time.
+Meera Iyer: I have clicked it. Installation has started. The first one — Trend Micro — is downloading.
+Karthik Nambiar: Rohan, should she also install the VPN client at this stage, or does that come separately?
+Rohan Verma: The VPN client — GlobalProtect — is actually included in the mandatory list, so it will install automatically as part of this batch. Once the installation completes, we will configure it together. That is the next step. Meera, while the installations are running, this is a good time to check your email inbox. You should have received a welcome email from IT containing your credentials summary, your employee ID, and links to the IT policy documents. Please review those while we wait.
+Meera Iyer: Yes, I can see the welcome email. I have it open now. Everything looks correct.
+
+[10:31 AM] — VPN configuration
+Rohan Verma: Good. The installations should be complete or nearly complete by now. Meera, can you confirm the status on the portal?
+Meera Iyer: Yes — all five items show a green tick. Installation complete.
+Rohan Verma: Excellent. Now look at the bottom right corner of your screen — the system tray. You should see a new icon that looks like a small globe. That is the GlobalProtect VPN client. Click on it.
+Meera Iyer: I can see it. I have clicked it. A small panel has opened.
+Rohan Verma: In the gateway field, enter: vpn.company.in — all lowercase, no spaces. Then click Connect.
+Meera Iyer: I have entered it and clicked Connect. It is asking for my username and password.
+Rohan Verma: Enter your domain username — that is your employee ID, not your email address — and your Windows login password that you set earlier. Then click Sign In.
+Meera Iyer: Done. It is connecting... Actually, Rohan, I am getting an error message. It says "Certificate verification failed. Unable to establish a secure connection to the gateway."
+Rohan Verma: Do not worry — this is a known error and it is straightforward to fix. It means the corporate security certificate has not been installed on your machine yet. Here is what you need to do. Press the Windows key and R at the same time to open the Run dialog. Type certmgr.msc and press Enter.
+Meera Iyer: The Certificate Manager has opened.
+Rohan Verma: On the left panel, expand the folder called "Trusted Root Certification Authorities" and then click on "Certificates" inside it. Look through the list on the right — you are checking whether a certificate named "Company Root CA 2023" is present. Take your time.
+Meera Iyer: I can see the list. I do not see anything called Company Root CA 2023.
+Rohan Verma: That confirms the issue. The root certificate is missing. Go back to the portal.internal tab in your browser. In the top navigation, go to IT Downloads, then Certificates, and download the file called "CompanyRootCA-2023-Bundle.exe." Run the installer — it will automatically push the certificate into the correct location.
+Meera Iyer: Downloading now. The installer has run. It says "Certificate installed successfully."
+Rohan Verma: Good. Now go back to GlobalProtect and try connecting again with the same credentials.
+Meera Iyer: Connecting... The icon has turned green. It says "Connected to vpn.company.in."
+Rohan Verma: That is it. VPN is active. Karthik, please add the certificate installation step to the setup checklist right before the VPN configuration section. This comes up with almost every new device.
+Karthik Nambiar: Already added. I have also noted the exact installer name and path so the helpdesk team can direct users to it without confusion.
+
+[10:38 AM] — Final steps and wrap-up
+Rohan Verma: We are nearly done, Meera. Two remaining steps. First, Multi-Factor Authentication. Open a browser and go to aka.ms/mfasetup. Sign in with your company account. You will be prompted to add a verification method — select "Microsoft Authenticator." On your mobile phone, download the Microsoft Authenticator app from your app store if you have not already done so. Once installed, scan the QR code displayed on your laptop screen. The app will send a test notification — approve it.
+Meera Iyer: I have the app. Scanning now. Approved. It says "Verification successful."
+Rohan Verma: Perfect. MFA is now configured. This is mandatory — without it, you will be locked out of email, Teams, and most internal applications within 48 hours of account activation. Finally, the last step — the device acknowledgment form. Go back to portal.it.company.com, navigate to My Devices, locate asset A-2025-0184, and click Acknowledge Receipt. Sign it digitally using your login. This is a legal confirmation that you have received the device and accept responsibility for it as per the company's IT Asset Policy.
+Meera Iyer: I have submitted the form. It says "Acknowledgment recorded."
+Rohan Verma: That completes the full setup. Your laptop is registered, domain-joined, fully configured with mandatory software, connected to VPN, MFA-enabled, and asset-acknowledged. You are fully operational. Do you have any questions before I close the session?
+Meera Iyer: This was very clear, thank you. One question — if my VPN disconnects later and does not reconnect, who should I contact?
+Rohan Verma: Raise a ticket on portal.it.company.com under the category "VPN and Connectivity." Select priority Normal. The helpdesk team — Karthik's team — will respond within four business hours. For anything urgent, the helpdesk extension is 1010. Karthik, anything to add from your end?
+Karthik Nambiar: Nothing to add. I will send Meera a follow-up email with a link to the IT self-service knowledge base — it has step-by-step guides for common issues including VPN reconnection, password resets, and software access requests. Rohan, I have also updated the new joiner checklist with today's additions — the asset photo requirement and the certificate installation step. I will share the updated version with the IT team by end of day.
+Rohan Verma: Thank you, Karthik. Meera, welcome to the company — reach out any time. This session is now concluded.
+Meera Iyer: Thank you both. Very helpful.
+
+[10:42 AM] — Session ended
+
+ACTION ITEMS
+#OwnerActionDeadline1Meera IyerUpload photo of asset tag (A-2025-0184) to the device registration entry on the IT portalToday2Karthik NambiarUpdate new joiner checklist — add mandatory asset photo step and certificate installation before VPN setupEnd of day today3Karthik NambiarCross-reference "Remote Device Provisioning" SOP (Section 4B) in the new joiner checklistEnd of day today4Karthik NambiarSend Meera the IT self-service knowledge base link via emailEnd of day today

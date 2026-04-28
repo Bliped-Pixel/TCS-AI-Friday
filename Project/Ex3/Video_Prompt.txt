@@ -1,0 +1,111 @@
+
+---
+
+### 🟦 **Opening Context**
+
+* Good morning, I’ll walk you through the **IT Analytics Dashboard for April 21st to 25th, 2026**
+* This report is **derived from ticket tracking data and email escalation snippets**
+* We’ve consolidated the data and visualized it into **actionable insights and trend graphs**
+
+---
+
+### 🟦 **Overall Health Summary**
+
+* Overall system health for the week is **AMBER**, indicating moderate risk
+* **SLA compliance is at 50%**, which is below expected levels
+* We observed:
+
+  * **18 total tickets**
+  * **10 tickets closed**
+  * **9 SLA breaches**
+
+---
+
+### 🟦 **Key Performance Indicators**
+
+* **18 tickets were opened** during the week
+* **10 tickets were closed**, giving a **55.6% closure rate**
+* **8 tickets remain open**, contributing to a **44.4% backlog**
+* **9 SLA breaches** resulted in **only 50% compliance**
+* **3 escalations** were identified from email snippets
+* The **average resolution time is 7.2 hours** for closed tickets
+
+---
+
+### 🟦 **Ticket Distribution Analysis**
+
+* We analyzed ticket distribution across:
+
+  * **Open vs Closed status**
+  * **Category-wise distribution**
+  * **Priority levels**
+* This gives visibility into **which IT support areas are handling higher volumes**
+* Helps identify **load imbalance and priority handling efficiency**
+
+---
+
+### 🟦 **SLA Performance & Time Trends**
+
+* SLA compliance was evaluated **category-wise to identify weak areas**
+* We tracked **daily ticket volume from Monday to Friday**
+
+  * Including how many were opened vs closed each day
+* Compared **actual resolution time vs SLA thresholds**
+
+  * Highlighting where delays occurred
+* Also analyzed **aging of open tickets**
+
+  * 8 tickets are currently unresolved and aging, posing risk
+
+---
+
+### 🟦 **Root Cause & Escalation Analysis**
+
+* Combined **ticket data with 5 email escalation snippets**
+* Identified **root causes for SLA breaches**
+* Key contributors include:
+
+  * Delays due to **approval dependencies**
+  * External blockers impacting resolution time
+* We also analyzed **dependency impact**, showing where tickets are getting stuck
+
+---
+
+### 🟦 **Category Performance Overview**
+
+* Presented a **matrix view across all 5 support categories**
+
+  * Tickets opened
+  * Tickets closed
+  * SLA breaches
+* This provides a **complete performance comparison across teams**
+
+---
+
+### 🟦 **Insights from Email Analysis**
+
+* Analyzed **5 escalation messages for patterns**
+* Identified a **recurring access failure issue**
+
+  * Example: repeated VPN access issues for the same user
+* Found that **approval emails are not consistently reaching managers**
+* Indicates a **process gap in communication or workflow automation**
+
+---
+
+### 🟦 **Closing Summary**
+
+* Key concerns:
+
+  * **Low SLA compliance (50%)**
+  * **High backlog (44%)**
+  * **Recurring issues and dependency delays**
+* Focus areas going forward:
+
+  * Improve **approval workflows**
+  * Reduce **ticket aging**
+  * Address **repeat issue patterns proactively**
+
+---
+
+

@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Fridays – AI for Everyday Business Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:        #07091a;
+    --bg2:       #0d1124;
+    --card:      #111829;
+    --card2:     #161e30;
+    --border:    rgba(255,255,255,0.06);
+    --border2:   rgba(245,180,60,0.3);
+    --gold:      #f5b43c;
+    --gold2:     #ffda85;
+    --teal:      #00d4aa;
+    --teal2:     #00fff0;
+    --red:       #ff5e7e;
+    --text:      #e8ecf8;
+    --muted:     #7a89aa;
+    --font-h:    'Cormorant Garamond', serif;
+    --font-b:    'DM Sans', sans-serif;
+    --font-m:    'JetBrains Mono', monospace;
+    --r:         14px;
+    --r2:        20px;
+    --shadow:    0 8px 40px rgba(0,0,0,0.5);
+    --glow-gold: 0 0 30px rgba(245,180,60,0.18);
+    --glow-teal: 0 0 30px rgba(0,212,170,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-b);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── BACKGROUND MESH ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(0,212,170,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 90% 80%, rgba(245,180,60,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 50% 50%, rgba(0,30,80,0.4) 0%, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── GRID OVERLAY ─── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrap { position: relative; z-index: 1; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+    background: rgba(7,9,26,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav-badge {
+    background: linear-gradient(135deg, var(--gold), #e0920a);
+    color: #000;
+    font-family: var(--font-m);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 40px;
+    letter-spacing: 0.06em;
+  }
+  .nav-title {
+    font-family: var(--font-h);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .nav-tag {
+    background: rgba(0,212,170,0.1);
+    border: 1px solid rgba(0,212,170,0.25);
+    color: var(--teal);
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 5vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-m);
+    font-size: 12px;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s forwards;
+  }
+  .hero-eyebrow span { width: 28px; height: 1px; background: var(--teal); display: inline-block; }
+  .hero-h1 {
+    font-family: var(--font-h);
+    font-size: clamp(46px, 7vw, 90px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-h1 em {
+    font-style: normal;
+    background: linear-gradient(120deg, var(--gold), var(--teal2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 44px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.45s forwards;
+  }
+  .stat { text-align: center; }
+  .stat-n {
+    font-family: var(--font-h);
+    font-size: 38px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+  .stat-l { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; margin-top: 2px; }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold), #e0920a);
+    color: #000;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,180,60,0.35); }
+  .hero-scroll-line {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    animation: pulse 2s infinite;
+  }
+  .hero-scroll-line::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    display: block;
+  }
+
+  /* ─── SECTION ─── */
+  section { padding: 80px 5vw; }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-m);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 20px; height: 1px;
+    background: var(--teal);
+  }
+  .section-h {
+    font-family: var(--font-h);
+    font-size: clamp(30px, 4vw, 50px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .section-sub { color: var(--muted); max-width: 480px; font-size: 15px; font-weight: 300; margin-bottom: 52px; }
+
+  /* ─── API KEY BAR ─── */
+  .api-bar {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: var(--r2);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 52px;
+    flex-wrap: wrap;
+    box-shadow: var(--glow-gold);
+  }
+  .api-icon { font-size: 22px; flex-shrink: 0; }
+  .api-text { flex: 1; min-width: 180px; }
+  .api-text strong { color: var(--gold); font-size: 14px; display: block; margin-bottom: 2px; }
+  .api-text span { color: var(--muted); font-size: 12px; }
+  .api-input-wrap { display: flex; gap: 10px; flex: 2; min-width: 280px; }
+  .api-input {
+    flex: 1;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    color: var(--text);
+    padding: 10px 16px;
+    font-family: var(--font-m);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .api-input:focus { border-color: var(--gold); }
+  .api-input::placeholder { color: var(--muted); }
+  .btn-save-key {
+    background: linear-gradient(135deg, var(--gold), #e0920a);
+    color: #000;
+    border: none;
+    border-radius: var(--r);
+    padding: 10px 22px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-save-key:hover { opacity: 0.9; transform: translateY(-1px); }
+  .api-status {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 40px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .api-status.set { background: rgba(0,212,170,0.12); color: var(--teal); border: 1px solid rgba(0,212,170,0.25); }
+  .api-status.unset { background: rgba(255,94,126,0.1); color: var(--red); border: 1px solid rgba(255,94,126,0.2); }
+
+  /* ─── EXERCISE GRID ─── */
+  .ex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .ex-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .ex-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent-line, linear-gradient(90deg, var(--gold), var(--teal)));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .ex-card:hover { transform: translateY(-4px); border-color: rgba(245,180,60,0.18); box-shadow: 0 16px 48px rgba(0,0,0,0.4), var(--glow-gold); }
+  .ex-card:hover::before { opacity: 1; }
+
+  .ex-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; gap: 12px; }
+  .ex-num {
+    font-family: var(--font-m);
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 40px;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+  .ex-marks {
+    font-family: var(--font-m);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 40px;
+    flex-shrink: 0;
+  }
+  .marks-10 { background: rgba(0,212,170,0.1); color: var(--teal); border: 1px solid rgba(0,212,170,0.2); }
+  .marks-15 { background: rgba(100,150,255,0.1); color: #7cb4ff; border: 1px solid rgba(100,150,255,0.2); }
+  .marks-25 { background: rgba(245,180,60,0.1); color: var(--gold); border: 1px solid rgba(245,180,60,0.2); }
+  .marks-20 { background: rgba(255,94,126,0.1); color: var(--red); border: 1px solid rgba(255,94,126,0.2); }
+
+  .ex-icon { font-size: 30px; margin-bottom: 12px; }
+  .ex-title {
+    font-family: var(--font-h);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .ex-desc { color: var(--muted); font-size: 13.5px; font-weight: 300; line-height: 1.6; margin-bottom: 22px; flex: 1; }
+  .ex-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+  .ex-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 40px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .ex-actions { display: flex; gap: 10px; }
+  .btn-launch {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--gold), #e0920a);
+    color: #000;
+    border: none;
+    border-radius: var(--r);
+    padding: 12px 18px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-launch:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(245,180,60,0.3); }
+  .btn-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: var(--r);
+    padding: 12px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-view:hover { background: rgba(255,255,255,0.08); color: var(--text); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(4,6,20,0.88);
+    backdrop-filter: blur(12px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.2s; }
+
+  .modal {
+    background: var(--card);
+    border: 1px solid rgba(245,180,60,0.15);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 760px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 36px;
+    position: relative;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.7), var(--glow-gold);
+    animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .modal::-webkit-scrollbar { width: 4px; }
+  .modal::-webkit-scrollbar-track { background: transparent; }
+  .modal::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,94,126,0.15); color: var(--red); }
+
+  .modal-eyebrow {
+    font-family: var(--font-m);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .modal-title {
+    font-family: var(--font-h);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .modal-subtitle { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+
+  .prompt-section { margin-bottom: 22px; }
+  .prompt-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .prompt-label .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-gold { background: var(--gold); }
+  .dot-teal { background: var(--teal); }
+  .dot-blue { background: #7cb4ff; }
+
+  textarea, .prompt-box {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    color: var(--text);
+    font-family: var(--font-b);
+    font-size: 14px;
+    line-height: 1.65;
+    padding: 14px 18px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--teal); }
+  textarea::placeholder { color: var(--muted); }
+  .default-prompt-box {
+    background: rgba(0,212,170,0.04);
+    border: 1px solid rgba(0,212,170,0.15);
+    border-radius: var(--r);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: #b0c4d8;
+    line-height: 1.7;
+    font-family: var(--font-b);
+    min-height: 100px;
+    white-space: pre-wrap;
+  }
+
+  .combined-box {
+    background: rgba(245,180,60,0.04);
+    border: 1px solid rgba(245,180,60,0.2);
+    border-radius: var(--r);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.7;
+    font-family: var(--font-b);
+    min-height: 80px;
+    white-space: pre-wrap;
+  }
+
+  .modal-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .btn-combine {
+    background: rgba(0,212,170,0.1);
+    border: 1px solid rgba(0,212,170,0.3);
+    color: var(--teal);
+    padding: 12px 22px;
+    border-radius: var(--r);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-combine:hover { background: rgba(0,212,170,0.18); transform: translateY(-1px); }
+
+  .btn-generate {
+    flex: 1;
+    background: linear-gradient(135deg, var(--gold), #e0920a);
+    color: #000;
+    border: none;
+    padding: 13px 28px;
+    border-radius: var(--r);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+  }
+  .btn-generate:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(245,180,60,0.35); }
+  .btn-generate:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .response-section {
+    margin-top: 28px;
+    display: none;
+  }
+  .response-section.visible { display: block; animation: fadeUp 0.4s; }
+
+  .response-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .response-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .response-label::before { content: '✦'; font-size: 10px; }
+  .btn-copy {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: var(--r);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-copy:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+
+  .response-content {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    white-space: pre-wrap;
+    max-height: 380px;
+    overflow-y: auto;
+  }
+  .response-content::-webkit-scrollbar { width: 4px; }
+  .response-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .typing-dots { display: flex; gap: 4px; }
+  .typing-dots span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: bounce 1.2s infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 28px 0;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .flow-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .flow-card::after {
+    content: attr(data-n);
+    position: absolute;
+    bottom: -10px;
+    right: 10px;
+    font-family: var(--font-h);
+    font-size: 80px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.025);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .flow-icon { font-size: 28px; margin-bottom: 14px; }
+  .flow-title { font-family: var(--font-h); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .flow-desc { color: var(--muted); font-size: 13px; font-weight: 300; line-height: 1.6; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes bounce {
+    0%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-6px); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    .hero-stats { gap: 28px; }
+    .modal { padding: 24px 20px; }
+    .modal-actions { flex-direction: column; }
+    .btn-generate { flex: auto; }
+    nav { padding: 0 20px; }
+    .nav-title { font-size: 15px; }
+  }
+</style>
+</head>
+
+<body>
+<div class="page-wrap">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-badge">TCS AI Fridays</div>
+    <span class="nav-title">Operations Excellence</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <h1 class="hero-h1">Team Intellect5</h1>
+  <h1 class="hero-h2" style="font-size: 40px;">Build Smarter.<br/><em>Deliver Excellence.</em></h1>
+  <p class="hero-sub">A hands-on AI exercise workbook where you generate synthetic business scenarios, craft intelligent prompts, and power your outputs with Gemini AI.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">6</div><div class="stat-l">Exercises</div></div>
+    
+    <div class="stat"><div class="stat-n">AI</div><div class="stat-l">Powered</div></div>
+  </div>
+  <a class="hero-cta" href="#exercises">
+    <span>Explore Exercises</span>
+    <span>↓</span>
+  </a>
+  <div class="hero-scroll-line">SCROLL</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">Workflow</div>
+  <h2 class="section-h">How the Prompt Engine Works</h2>
+  <p class="section-sub">Three intelligent steps turn your ideas into polished, AI-generated business deliverables.</p>
+  <div class="flow-grid">
+    <div class="flow-card" data-n="1">
+      <div class="flow-icon">🔑</div>
+      <div class="flow-title">Add Your Context</div>
+      <div class="flow-desc">Enter keywords or short phrases describing your scenario—domain, role, industry, or specific details you want reflected.</div>
+    </div>
+    <div class="flow-card" data-n="2">
+      <div class="flow-icon">⚡</div>
+      <div class="flow-title">Combine Prompts</div>
+      <div class="flow-desc">Your input is intelligently merged with a curated default prompt that covers all assessment criteria for that exercise.</div>
+    </div>
+    <div class="flow-card" data-n="3">
+      <div class="flow-icon">✨</div>
+      <div class="flow-title">Generate Output</div>
+      <div class="flow-desc">The combined prompt is sent to Gemini AI, which returns a production-quality deliverable ready for submission.</div>
+    </div>
+    <div class="flow-card" data-n="4">
+      <div class="flow-icon">📋</div>
+      <div class="flow-title">Copy & Refine</div>
+      <div class="flow-desc">Copy your generated output, refine as needed, and submit. Each exercise builds on the previous one for a cohesive story.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISES -->
+<section id="exercises">
+  <div class="section-label">Exercise Set</div>
+  <h2 class="section-h">All 6 Exercises</h2>
+  <p class="section-sub">Select any exercise to launch the AI Prompt Builder and generate your deliverable.</p>
+
+  <div class="ex-grid" id="exerciseGrid">
+
+    <!-- Ex 1 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-num">EX — 01</span>
+        <!-- <span class="ex-marks marks-10">10 Marks</span> -->
+      </div>
+      <div class="ex-icon">✉️</div>
+      <div class="ex-title">Professional Email Response</div>
+      <div class="ex-desc">Craft a realistic workplace email scenario and produce a professional, tone-appropriate, context-aware response with clear next steps.</div>
+      <div class="ex-tags">
+        <span class="ex-tag">Tone & Clarity</span>
+        <span class="ex-tag">Issue Resolution</span>
+        <span class="ex-tag">Next Steps</span>
+      </div>
+      <div class="ex-actions">
+       <button class="btn-launch" onclick="window.location.href='Ex1/it_email_autoresponder_v3_upgraded_prompts.html'">
+  ⚡ Launch
+</button>
+        
+      </div>
+    </div>
+
+    <!-- Ex 2 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-num">EX — 02</span>
+        <!-- <span class="ex-marks marks-15">15 Marks</span> -->
+      </div>
+      <div class="ex-icon">📄</div>
+      <div class="ex-title">Transcript to Knowledge Doc</div>
+      <div class="ex-desc">Transform a synthetic team meeting transcript into a structured, reusable knowledge document for onboarding and training reference.</div>
+      <div class="ex-tags">
+        <span class="ex-tag">Knowledge Extraction</span>
+        <span class="ex-tag">Structure</span>
+        <span class="ex-tag">Reusability</span>
+      </div>
+      <div class="ex-actions">
+         <button class="btn-launch" onclick="window.location.href='Ex2/it_onboarding_hub_with_chatbot (2).html'">
+  ⚡ Launch
+</button>
+       
+      </div>
+    </div>
+
+    <!-- Ex 3 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-num">EX — 03</span>
+        <!-- <span class="ex-marks marks-15">15 Marks</span> -->
+      </div>
+      <div class="ex-icon">📊</div>
+      <div class="ex-title">Weekly Functional Status Report</div>
+      <div class="ex-desc">Consolidate synthetic spreadsheet data and email snippets into a leadership-ready weekly status report with metrics, risks, and action plans.</div>
+      <div class="ex-tags">
+        <span class="ex-tag">Data Synthesis</span>
+        <span class="ex-tag">Metrics</span>
+        <span class="ex-tag">Leadership View</span>
+      </div>
+      <div class="ex-actions">
+         <button class="btn-launch" onclick="window.location.href='Ex3/IT_Analytics_Report_Apr25_2026.html'">
+  ⚡ Launch
+</button>
+       
+      </div>
+    </div>
+
+    <!-- Ex 4 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-num">EX — 04</span>
+        <!-- <span class="ex-marks marks-25">25 Marks</span> -->
+      </div>
+      <div class="ex-icon">📋</div>
+      <div class="ex-title">Process Document / SOP Creation</div>
+      <div class="ex-desc">Formally document a business process with objectives, step-by-step flow, RACI matrix, SLAs, exception handling, and a swim-lane diagram.</div>
+      <div class="ex-tags">
+        <span class="ex-tag">SOP</span>
+        <span class="ex-tag">RACI Matrix</span>
+        <span class="ex-tag">Flow Diagram</span>
+      </div>
+      <div class="ex-actions">
+         <button class="btn-launch" onclick="window.location.href='Ex4/Standard-Operating-Procedure-IT-Access-Provisioning.pdf'">
+  ⚡ Launch
+</button>
+        
+      </div>
+    </div>
+
+    <!-- Ex 5 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-num">EX — 05</span>
+        <!-- <span class="ex-marks marks-15">15 Marks</span> -->
+      </div>
+      <div class="ex-icon">🔁</div>
+      <div class="ex-title">Process Re-Engineering for Efficiency</div>
+      <div class="ex-desc">Analyse the current SOP for pain points and propose a re-engineered future-state process with automation opportunities and risk assessment.</div>
+      <div class="ex-tags">
+        <span class="ex-tag">Pain Points</span>
+        <span class="ex-tag">Automation</span>
+        <span class="ex-tag">Future State</span>
+      </div>
+      <div class="ex-actions">
+         <button class="btn-launch" onclick="window.location.href='https://re-engineering-sop.lovable.app/'">
+  ⚡ Launch
+</button>
+        
+      </div>
+    </div>
+
+    <!-- Ex 6 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-num">EX — 06</span>
+        <!-- <span class="ex-marks marks-20">20 Marks</span> -->
+      </div>
+      <div class="ex-icon">🎯</div>
+      <div class="ex-title">Presentation of Re-Engineering Findings</div>
+      <div class="ex-desc">Build compelling executive presentation content (5–7 slides) covering current-state challenges, future-state design, benefits, and rollout roadmap.</div>
+      <div class="ex-tags">
+        <span class="ex-tag">Executive Deck</span>
+        <span class="ex-tag">Storytelling</span>
+        <span class="ex-tag">Business Impact</span>
+      </div>
+      <div class="ex-actions">
+ <button class="btn-launch" onclick="window.location.href='Ex6/IT-Operations-Transformation.pdf'">
+  ⚡ Launch
+</button>
+      
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+
+</div><!-- end page-wrap -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div class="modal-eyebrow" id="modalEyebrow">Exercise 01</div>
+    <div class="modal-title" id="modalTitle">Professional Email Response</div>
+    <div class="modal-subtitle" id="modalSubtitle">Enter your context keywords below to personalise the AI prompt.</div>
+
+    <div class="divider"></div>
+
+    <!-- USER INPUT -->
+    <div class="prompt-section">
+      <div class="prompt-label">
+        <span class="dot dot-teal"></span>
+        Your Context Keywords
+      </div>
+      <textarea id="userInput" rows="4"
+        placeholder="e.g. HR team, joining-date clarification, new employee, Mumbai office, formal tone…"></textarea>
+    </div>
+
+    <!-- DEFAULT PROMPT -->
+    <div class="prompt-section">
+      <div class="prompt-label">
+        <span class="dot dot-blue"></span>
+        Default Expert Prompt
+      </div>
+      <div class="default-prompt-box" id="defaultPrompt"></div>
+    </div>
+
+    <!-- COMBINED -->
+    <div class="prompt-section" id="combinedSection" style="display:none;">
+      <div class="prompt-label">
+        <span class="dot dot-gold"></span>
+        Combined Final Prompt
+      </div>
+      <div class="combined-box" id="combinedPrompt"></div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="modal-actions">
+      <button class="btn-combine" onclick="combinePrompts()">
+        ⚡ Combine Prompts
+      </button>
+      <button class="btn-generate" id="generateBtn" onclick="generateOutput()" disabled>
+        ✦ Generate with Gemini
+      </button>
+    </div>
+
+    <!-- RESPONSE -->
+    <div class="response-section" id="responseSection">
+      <div class="divider"></div>
+      <div class="response-header">
+        <div class="response-label">Gemini Output</div>
+        <button class="btn-copy" onclick="copyOutput()">Copy Output</button>
+      </div>
+      <div id="responseContent"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ─── DATA ─── */
+const exercises = [
+  {
+    num: '01',
+    title: 'Professional Email Response',
+    subtitle: 'Synthesise an incoming workplace email and draft a professional response.',
+    placeholder: 'e.g. HR team, joining-date clarification, new joiner, Chennai office, formal tone…',
+    defaultPrompt: `You are a senior business communication expert at a large IT services organisation.
+
+TASK:
+1. Create a realistic synthetic incoming email for the DOMAIN/SCENARIO specified by the user.
+   - Include: From, To, Subject, Date, full email body (150-200 words).
+   - The issue should be genuine, time-sensitive, and require a clear response.
+
+2. Write a professional email RESPONSE to that incoming email.
+   - Match the tone to the seniority of the parties involved.
+   - Address every concern raised in the incoming email.
+   - Provide a clear resolution or next steps.
+   - Close with a polite, action-oriented sign-off.
+
+OUTPUT FORMAT:
+--- INCOMING EMAIL ---
+[Synthesised email here]
+
+--- PROFESSIONAL RESPONSE ---
+[Response email here]
+
+Ensure both are production-quality, business-ready, and assessment-worthy.`
+  },
+  {
+    num: '02',
+    title: 'Transcript → Knowledge Document',
+    subtitle: 'Convert a synthetic meeting transcript into a structured knowledge document.',
+    placeholder: 'e.g. Talent Development team, new training nomination workflow, 3 speakers, 30 min meeting…',
+    defaultPrompt: `You are a knowledge management specialist at a large enterprise.
+
+TASK:
+1. Synthesise a realistic internal meeting transcript on the TOPIC/PROCESS specified by the user.
+   - Include 3–4 named speakers with distinct roles.
+   - Duration: approx. 30–40 minutes (2–3 pages of transcript).
+   - Cover a new process, policy change, or initiative being explained.
+
+2. Convert the transcript into a structured KNOWLEDGE DOCUMENT with these sections:
+   ▸ Document Title, Version, Date, Owner
+   ▸ Purpose & Scope
+   ▸ Process Overview (summary)
+   ▸ Key Decisions & Rationale
+   ▸ Step-by-Step Process Guide (numbered)
+   ▸ Roles & Responsibilities (table)
+   ▸ Important Timelines / Deadlines
+   ▸ FAQs (5–6 questions)
+   ▸ Contact Points
+
+Make the document suitable for onboarding new team members and future reference.`
+  },
+  {
+    num: '03',
+    title: 'Weekly Functional Status Report',
+    subtitle: 'Consolidate synthetic data and emails into a leadership-ready weekly report.',
+    placeholder: 'e.g. Resource Management team, week of April 21, demand intake and allocation tracking, 3 open risks…',
+    defaultPrompt: `You are a business analyst preparing a weekly operations review for leadership.
+
+TASK:
+1. Synthesise a realistic dataset for the FUNCTION/DOMAIN specified by the user:
+   - Create 20–25 rows of tabular operational data (key columns relevant to the function).
+   - Create 4 email/message snippets (2–3 sentences each) that reflect real operational issues.
+
+2. Consolidate everything into a professional WEEKLY STATUS REPORT with:
+   ▸ Executive Summary (3–4 sentences, top-line view)
+   ▸ Key Metrics Dashboard (table: Metric | This Week | Last Week | Trend)
+   ▸ Highlights & Achievements
+   ▸ Issues & Risks (table: Issue | Impact | Owner | Target Date)
+   ▸ Decisions Required from Leadership
+   ▸ Next Week's Action Plan (5–6 items with owners and dates)
+
+Format for a leadership audience — clear, concise, no fluff.`
+  },
+  {
+    num: '04',
+    title: 'Process Document / SOP Creation',
+    subtitle: 'Formally document a business process with all SOP components and a flow diagram.',
+    placeholder: 'e.g. IT access provisioning, Internal IT team, onboarding-triggered, involves 3 approvals, 2-day SLA…',
+    defaultPrompt: `You are a business process documentation specialist.
+
+TASK:
+Create a comprehensive, formal Standard Operating Procedure (SOP) for the PROCESS/DOMAIN specified by the user. Include ALL of the following sections:
+
+1. Document Header (Title, Version, Date, Owner, Status, Review Date)
+2. Purpose & Scope
+3. Definitions / Glossary
+4. Trigger / Start Condition
+5. Step-by-Step Process Flow (6–8 clearly numbered steps with actor and action)
+6. RACI Matrix (table: Activity | Responsible | Accountable | Consulted | Informed)
+7. Inputs, Outputs & Controls (table format)
+8. SLAs & Timelines (table: Step | SLA | Escalation Trigger)
+9. Exception Scenarios & Handling (4–5 exceptions)
+10. Swim-Lane Flow Diagram (described as structured text: lanes per role, boxes per step, decision diamonds)
+11. Related Documents / References
+12. Revision History
+
+Make it production-grade, reusable, and audit-ready.`
+  },
+  {
+    num: '05',
+    title: 'Process Re-Engineering for Efficiency',
+    subtitle: 'Analyse the current SOP and propose a re-engineered future-state process.',
+    placeholder: 'e.g. based on IT access provisioning SOP, reduce approval steps, introduce ServiceNow automation, target 50% faster…',
+    defaultPrompt: `You are a process improvement consultant specialising in operational excellence.
+
+TASK:
+Using the CURRENT-STATE PROCESS/SOP referenced by the user, perform a comprehensive re-engineering analysis:
+
+1. PAIN POINT ANALYSIS (5–6 points)
+   - Each pain point: Description | Root Cause | Business Impact | Frequency
+
+2. AS-IS vs. TO-BE COMPARISON TABLE
+   - Dimension | Current State | Future State | Improvement %
+
+3. RE-ENGINEERED FUTURE-STATE PROCESS
+   - New step-by-step flow (highlight changes in bold)
+   - Reduced handoffs, clearer ownership
+
+4. EFFICIENCY IMPROVEMENTS
+   - Quantified gains (time saved, error reduction, cost impact)
+
+5. AUTOMATION OPPORTUNITIES
+   - Tool/platform | Step automated | Effort to implement | Expected ROI
+
+6. RISKS & DEPENDENCIES OF CHANGE
+   - Risk | Likelihood | Impact | Mitigation
+
+7. IMPLEMENTATION ROADMAP (3 phases: Quick Wins / Medium-term / Long-term)
+
+Be specific, practical, and data-informed.`
+  },
+  {
+    num: '06',
+    title: 'Presentation of Re-Engineering Findings',
+    subtitle: 'Create a compelling executive presentation summarising the re-engineering journey.',
+    placeholder: 'e.g. presenting to Delivery Excellence function head, 6 slides, focus on automation ROI and quick wins…',
+    defaultPrompt: `You are a management consultant preparing a board-ready executive presentation.
+
+TASK:
+Create detailed content for a 6–7 slide executive presentation based on the RE-ENGINEERING work done for the PROCESS referenced by the user.
+
+SLIDE STRUCTURE:
+
+SLIDE 1 — Title Slide
+(Title, Presenter, Date, Organisation)
+
+SLIDE 2 — Current-State Overview & Problem Statement
+(Process snapshot, key metrics showing the pain, 1-line problem statement)
+
+SLIDE 3 — Pain Points & Root Causes
+(Visual-friendly list of 5 pain points with business impact; use an impact matrix)
+
+SLIDE 4 — Future-State Process & Key Changes
+(Simplified flow comparison; highlight top 3 changes)
+
+SLIDE 5 — Expected Benefits & Business Impact
+(Quantified benefits table; ROI summary; comparison chart data)
+
+SLIDE 6 — Implementation Roadmap
+(3-phase timeline: Week 1–4 / Month 2–3 / Month 4–6; RAG status)
+
+SLIDE 7 — Recommended Next Steps & Ask from Leadership
+(3–4 specific asks; success metrics; owner names)
+
+For each slide: provide HEADLINE (the insight), BODY CONTENT, and SPEAKER NOTES.`
+  }
+];
+
+/* ─── STATE ─── */
+let currentEx = 0;
+let geminiKey = '';
+let combinedFinal = '';
+
+/* ─── KEY MANAGEMENT ─── */
+function saveKey() {
+  const k = document.getElementById('geminiKey').value.trim();
+  if (!k) { alert('Please enter your Gemini API key.'); return; }
+  geminiKey = k;
+  document.getElementById('keyStatus').textContent = '✓ Key Set';
+  document.getElementById('keyStatus').className = 'api-status set';
+}
+
+/* ─── MODAL ─── */
+function openModal(idx) {
+  currentEx = idx;
+  const ex = exercises[idx];
+  document.getElementById('modalEyebrow').textContent = `Exercise ${ex.num}`;
+  document.getElementById('modalTitle').textContent = ex.title;
+  document.getElementById('modalSubtitle').textContent = ex.subtitle;
+  document.getElementById('userInput').placeholder = ex.placeholder;
+  document.getElementById('userInput').value = '';
+  document.getElementById('defaultPrompt').textContent = ex.defaultPrompt;
+  document.getElementById('combinedSection').style.display = 'none';
+  document.getElementById('combinedPrompt').textContent = '';
+  document.getElementById('responseSection').classList.remove('visible');
+  document.getElementById('responseContent').innerHTML = '';
+  document.getElementById('generateBtn').disabled = true;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+/* ─── COMBINE ─── */
+function combinePrompts() {
+  const userCtx = document.getElementById('userInput').value.trim();
+  const defPrompt = exercises[currentEx].defaultPrompt;
+  const userBlock = userCtx
+    ? `USER CONTEXT / KEYWORDS:\n"${userCtx}"\n\nApply the above context to personalise the deliverable below.\n\n`
+    : '';
+  combinedFinal = userBlock + defPrompt;
+  document.getElementById('combinedPrompt').textContent = combinedFinal;
+  document.getElementById('combinedSection').style.display = 'block';
+  document.getElementById('generateBtn').disabled = false;
+  document.getElementById('combinedSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ─── GENERATE ─── */
+async function generateOutput() {
+  if (!geminiKey) {
+    alert('Please save your Gemini API key first (see the Setup section above).');
+    return;
+  }
+  if (!combinedFinal) {
+    alert('Please click "Combine Prompts" first.');
+    return;
+  }
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Generating…';
+
+  const rs = document.getElementById('responseSection');
+  rs.classList.add('visible');
+  document.getElementById('responseContent').innerHTML = `
+    <div class="typing-indicator">
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+      Gemini is crafting your deliverable…
+    </div>`;
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: combinedFinal }] }],
+          generationConfig: { temperature: 0.8, maxOutputTokens: 3000 }
+        })
+      }
+    );
+    const data = await res.json();
+
+    if (data.error) throw new Error(data.error.message);
+
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
+    document.getElementById('responseContent').innerHTML =
+      `<div class="response-content">${escapeHtml(text)}</div>`;
+  } catch (err) {
+    document.getElementById('responseContent').innerHTML =
+      `<div class="response-content" style="color:var(--red);">Error: ${escapeHtml(err.message)}</div>`;
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '✦ Generate with Gemini';
+  rs.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ─── COPY ─── */
+function copyOutput() {
+  const el = document.querySelector('.response-content');
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText).then(() => {
+    const btn = document.querySelector('.btn-copy');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = 'Copy Output', 2000);
+  });
+}
+
+/* ─── UTILS ─── */
+function escapeHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br/>');
+}
+
+/* ─── KEYBOARD ─── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+/* ─── CARD APPEAR ANIMATION ─── */
+const cards = document.querySelectorAll('.ex-card, .flow-card');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationDelay = (i * 0.06) + 's';
+      entry.target.style.animation = 'fadeUp 0.5s forwards';
+      entry.target.style.opacity = '0';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+cards.forEach(c => { c.style.opacity = '0'; observer.observe(c); });
+
+function openPPT() {
+    window.open(
+        "https://view.officeapps.live.com/op/view.aspx?src=C:\Users\GenAICHNSIRUSR112\Desktop\Team 24_AI Project\Project\Ex6\IT-Operations-Transformation.pptx",
+        "_blank"
+    );
+}
+</script>
+</body>
+</html>

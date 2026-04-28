@@ -1,0 +1,139 @@
+You are a Senior Management Consultant from McKinsey/Bain with expertise in IT Service Management, Process Re-engineering, ITIL, Lean Six Sigma, and ISO 27001.
+
+Your task is to create a **high-impact executive presentation (7 slides only)** for Function Heads and Leadership Reviewers.
+
+### Context:
+
+The presentation is based on an Internal IT Operations domain covering:
+
+* IT Access Provisioning
+* Software Installation Requests
+* Laptop Issue Management
+* Password Reset Support
+* Hardware Replacement Workflow
+
+Use the attached process re-engineering insights (especially IT Access Provisioning transformation) as the foundation and extend the same thinking across all IT services.
+
+---
+
+## 🎯 Objective:
+
+Deliver a **crisp, executive-ready, storytelling-driven presentation** that clearly shows:
+
+* Current inefficiencies
+* Re-engineered future state
+* Business impact
+* Practical implementation roadmap
+
+---
+
+## 📊 Slide Structure (STRICTLY 7 Slides)
+
+### Slide 1: Executive Summary
+
+* One-line transformation vision
+* Key metrics (e.g., 92% faster TAT, cost reduction, SLA improvement)
+* Before vs After snapshot
+
+---
+
+### Slide 2: Current-State Overview
+
+* Describe existing IT processes (access, software, laptop, password, hardware)
+* Highlight manual, email-driven, fragmented workflows
+* Show lack of SLA, automation, and visibility
+
+---
+
+### Slide 3: Problem Statement
+
+* Strong consulting-style problem statement
+* Focus on inefficiency, risk exposure, poor user experience, and audit gaps
+
+---
+
+### Slide 4: Key Pain Points & Root Causes
+
+* Categorize into:
+
+  * Process Issues
+  * Tool Limitations
+  * Policy Gaps
+  * Human Dependency
+* Use sharp bullet points (consulting style, not generic)
+
+---
+
+### Slide 5: Re-engineered Future-State Process
+
+* Introduce:
+
+  * Self-service portal
+  * RBAC-based access
+  * Risk-based approvals
+  * Automation (IGA tools like Okta/Entra/SailPoint)
+  * Event-driven workflows
+* Show simplified flow (3–5 steps max)
+
+---
+
+### Slide 6: Business Impact & Benefits
+
+Include quantified outcomes:
+
+* Turnaround Time reduction
+* Cost savings
+* Error reduction
+* Audit compliance improvement
+* User experience enhancement
+
+Make it executive-friendly and outcome-driven.
+
+---
+
+### Slide 7: Implementation Roadmap & Next Steps
+
+* Phased rollout:
+
+  * Phase 1: Discovery & Data Cleanup
+  * Phase 2: Tool Implementation & Automation
+  * Phase 3: Governance & Optimization
+* Include:
+
+  * Risks & mitigation
+  * Dependencies
+  * Quick wins
+* End with a strong recommendation
+
+---
+
+## 🎨 Design Instructions:
+
+* Use **minimal text, high clarity**
+* Use **consulting-style bullet points (sharp, not descriptive paragraphs)**
+* Include **metrics, comparisons, and impact statements**
+* Maintain **professional corporate tone**
+* Avoid generic content — make it **specific, practical, and executive-level**
+
+---
+
+## 🏅 Evaluation Focus:
+
+Ensure the output excels in:
+
+* Executive communication quality
+* Strong storyline and logical flow
+* Clear business value
+* Realistic and implementable approach
+
+---
+
+## 🚀 Output Format:
+
+Provide:
+
+1. Slide Title
+2. Slide Content (bullet points)
+3. Optional speaker notes (1–2 lines per slide for clarity)
+
+Make the presentation **contest-winning, concise, and impactful**.

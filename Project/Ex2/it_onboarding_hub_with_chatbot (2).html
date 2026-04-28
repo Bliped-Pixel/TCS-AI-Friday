@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Onboarding Hub — Laptop Setup Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0f1b2d;--navy-2:#162032;--navy-3:#1e2d42;--navy-4:#263650;
+  --accent:#3b82f6;--accent-dim:#1d4ed8;--accent-glow:rgba(59,130,246,0.15);
+  --green:#10b981;--green-dim:rgba(16,185,129,0.15);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.1);
+  --red:#ef4444;--red-dim:rgba(239,68,68,0.1);
+  --purple:#8b5cf6;--purple-dim:rgba(139,92,246,0.12);
+  --text:#e2e8f0;--text-muted:#94a3b8;--text-dim:#64748b;
+  --border:rgba(255,255,255,0.07);--border-active:rgba(59,130,246,0.4);
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+body{font-family:var(--font);background:var(--navy);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6;}
+
+/* LAYOUT */
+.shell{display:grid;grid-template-columns:230px 1fr;grid-template-rows:52px 1fr;height:100vh;overflow:hidden;}
+.topbar{grid-column:1/-1;background:var(--navy-2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:12px;}
+.topbar-logo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;}
+.logo-icon{width:28px;height:28px;background:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.topbar-chips{display:flex;gap:6px;margin-left:auto;align-items:center;}
+.chip{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text-muted);background:var(--navy-3);font-family:var(--mono);}
+.chip.green{border-color:rgba(16,185,129,0.3);color:var(--green);background:var(--green-dim);}
+.chip.amber{border-color:rgba(245,158,11,0.3);color:var(--amber);background:var(--amber-dim);}
+.chip.blue{border-color:rgba(59,130,246,0.3);color:var(--accent);background:var(--accent-glow);}
+
+/* SIDEBAR */
+.sidebar{background:var(--navy-2);border-right:1px solid var(--border);padding:16px 0;overflow-y:auto;display:flex;flex-direction:column;}
+.sidebar-section{padding:0 12px;margin-bottom:20px;}
+.sidebar-label{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);padding:0 8px;margin-bottom:6px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--text-muted);transition:all 0.15s;border:1px solid transparent;text-decoration:none;}
+.nav-item:hover{background:var(--navy-3);color:var(--text);}
+.nav-item.active{background:var(--accent-glow);color:var(--accent);border-color:var(--border-active);}
+.nav-icon{width:14px;height:14px;flex-shrink:0;opacity:0.7;}
+.nav-item.active .nav-icon{opacity:1;}
+.step-badge{margin-left:auto;font-size:10px;background:var(--navy-4);color:var(--text-dim);border-radius:10px;padding:1px 7px;font-family:var(--mono);}
+.nav-item.done .step-badge{background:var(--green-dim);color:var(--green);}
+.sidebar-footer{padding:0 12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--border);}
+.helpdesk-card{background:var(--navy-3);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:11px;color:var(--text-muted);}
+.helpdesk-title{font-size:11px;font-weight:500;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.helpdesk-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border);}
+.helpdesk-row:last-child{border-bottom:none;}
+.helpdesk-val{font-family:var(--mono);color:var(--accent);font-size:10px;}
+
+/* MAIN */
+.main{display:flex;flex-direction:column;overflow:hidden;}
+.main-header{padding:16px 24px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.main-header-text h1{font-size:15px;font-weight:500;}
+.main-header-text p{font-size:12px;color:var(--text-muted);margin-top:1px;}
+.main-header-actions{margin-left:auto;display:flex;gap:8px;}
+.btn-sm{font-size:12px;font-family:var(--font);padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:var(--navy-3);color:var(--text-muted);cursor:pointer;transition:all 0.15s;}
+.btn-sm:hover{border-color:var(--border-active);color:var(--accent);background:var(--accent-glow);}
+.btn-sm.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-sm.primary:hover{background:var(--accent-dim);border-color:var(--accent-dim);}
+.content{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px;}
+
+/* CARDS */
+.card{background:var(--navy-2);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.card-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--text-muted);}
+.card-body{padding:16px;}
+.section-hidden{display:none;}
+
+/* PROGRESS BAR */
+.progress-overview{background:var(--navy-2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;}
+.progress-title{font-size:12px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.progress-track{display:flex;align-items:center;gap:0;position:relative;}
+.prog-step{display:flex;flex-direction:column;align-items:center;flex:1;position:relative;}
+.prog-dot{width:28px;height:28px;border-radius:50%;background:var(--navy-4);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-family:var(--mono);color:var(--text-dim);transition:all 0.3s;cursor:pointer;z-index:2;position:relative;}
+.prog-dot.done{background:var(--green-dim);border-color:var(--green);color:var(--green);}
+.prog-dot.active{background:var(--accent-glow);border-color:var(--accent);color:var(--accent);}
+.prog-line{position:absolute;top:14px;left:50%;right:-50%;height:2px;background:var(--border);z-index:1;}
+.prog-step:last-child .prog-line{display:none;}
+.prog-line.done{background:var(--green);}
+.prog-label{font-size:10px;color:var(--text-dim);margin-top:6px;text-align:center;font-family:var(--mono);line-height:1.3;}
+.prog-step.active .prog-label{color:var(--accent);}
+.prog-step.done .prog-label{color:var(--green);}
+
+/* STEP PANELS */
+.step-panel{display:none;}
+.step-panel.active-panel{display:flex;flex-direction:column;gap:16px;}
+.step-header-card{background:linear-gradient(135deg,var(--navy-3) 0%,var(--navy-4) 100%);border:1px solid var(--border-active);border-radius:10px;padding:20px;display:flex;align-items:flex-start;gap:16px;}
+.step-num-big{width:44px;height:44px;border-radius:10px;background:var(--accent-glow);border:1px solid var(--border-active);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:var(--accent);font-family:var(--mono);flex-shrink:0;}
+.step-header-info h2{font-size:16px;font-weight:500;margin-bottom:4px;}
+.step-header-info p{font-size:12px;color:var(--text-muted);line-height:1.6;}
+.step-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.tag{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--navy-4);border:1px solid var(--border);color:var(--text-muted);font-family:var(--mono);}
+.tag.warn{border-color:rgba(245,158,11,0.3);color:var(--amber);background:var(--amber-dim);}
+.tag.good{border-color:rgba(16,185,129,0.3);color:var(--green);background:var(--green-dim);}
+.tag.info{border-color:rgba(59,130,246,0.3);color:var(--accent);background:var(--accent-glow);}
+
+/* TWO-COL GRID */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:6px;}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--navy-3);border:1px solid var(--border);border-radius:7px;cursor:pointer;transition:all 0.15s;font-size:12px;user-select:none;}
+.check-item:hover{border-color:var(--border-active);}
+.check-item.checked{background:rgba(16,185,129,0.06);border-color:rgba(16,185,129,0.2);}
+.check-box{width:16px;height:16px;border-radius:4px;border:1px solid var(--border-active);background:var(--navy-4);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all 0.15s;}
+.check-item.checked .check-box{background:var(--green);border-color:var(--green);}
+.check-text{color:var(--text-muted);line-height:1.5;}
+.check-item.checked .check-text{color:var(--text-dim);text-decoration:line-through;}
+.check-label-note{font-size:10px;color:var(--text-dim);margin-top:2px;font-family:var(--mono);}
+
+/* ALERT BOX */
+.alert{border-radius:7px;padding:10px 14px;font-size:12px;display:flex;align-items:flex-start;gap:10px;border:1px solid;}
+.alert.warn{background:var(--amber-dim);border-color:rgba(245,158,11,0.3);color:#fcd34d;}
+.alert.info{background:var(--accent-glow);border-color:rgba(59,130,246,0.3);color:#93c5fd;}
+.alert.error{background:var(--red-dim);border-color:rgba(239,68,68,0.25);color:#f87171;}
+.alert.success{background:var(--green-dim);border-color:rgba(16,185,129,0.3);color:#6ee7b7;}
+.alert-icon{flex-shrink:0;margin-top:1px;}
+
+/* CODE / MONO */
+.mono-val{font-family:var(--mono);background:var(--navy-4);border:1px solid var(--border);border-radius:4px;padding:1px 7px;font-size:11px;color:var(--accent);}
+.code-block{background:var(--navy-3);border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-family:var(--mono);font-size:12px;color:var(--text-muted);line-height:1.8;}
+
+/* FLOW STEPS */
+.flow{display:flex;flex-direction:column;gap:0;}
+.flow-item{display:flex;gap:12px;align-items:flex-start;padding:8px 0;}
+.flow-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.flow-dot{width:22px;height:22px;border-radius:50%;background:var(--navy-4);border:1px solid var(--border-active);display:flex;align-items:center;justify-content:center;font-size:9px;font-family:var(--mono);color:var(--accent);}
+.flow-line{width:1px;flex:1;min-height:16px;background:var(--border);margin:3px auto;}
+.flow-item:last-child .flow-line{display:none;}
+.flow-content{flex:1;padding-top:2px;}
+.flow-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.flow-desc{font-size:11px;color:var(--text-muted);line-height:1.6;}
+
+/* SOFTWARE GRID */
+.soft-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;}
+.soft-item{background:var(--navy-3);border:1px solid var(--border);border-radius:7px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;text-align:center;color:var(--text-muted);}
+.soft-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.soft-item .tag{margin-top:2px;}
+
+/* TROUBLESHOOT */
+.trouble-item{background:var(--navy-3);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden;}
+.trouble-q{padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:500;transition:background 0.15s;}
+.trouble-q:hover{background:var(--navy-4);}
+.trouble-a{padding:0 14px;max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s;}
+.trouble-item.open .trouble-a{max-height:400px;padding:10px 14px 14px;}
+.trouble-chevron{transition:transform 0.3s;}
+.trouble-item.open .trouble-chevron{transform:rotate(180deg);}
+
+/* RAW DATA SECTION */
+.raw-tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap;}
+.raw-tab{font-size:11px;padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:var(--navy-3);color:var(--text-muted);cursor:pointer;font-family:var(--mono);transition:all 0.15s;}
+.raw-tab.active{background:var(--accent-glow);border-color:var(--border-active);color:var(--accent);}
+.raw-pane{display:none;}
+.raw-pane.active{display:block;}
+.transcript-block{background:var(--navy-3);border:1px solid var(--border);border-radius:8px;padding:0;overflow:hidden;max-height:500px;overflow-y:auto;}
+.t-msg{padding:12px 16px;border-bottom:1px solid var(--border);font-size:12px;line-height:1.7;}
+.t-msg:last-child{border-bottom:none;}
+.t-speaker{font-family:var(--mono);font-size:10px;font-weight:500;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.t-speaker.rohan{color:var(--accent);}
+.t-speaker.meera{color:var(--green);}
+.t-speaker.karthik{color:var(--amber);}
+.t-time{color:var(--text-dim);font-size:10px;}
+.t-text{color:var(--text-muted);}
+.t-section-divider{padding:8px 16px;background:var(--navy-4);font-size:10px;font-family:var(--mono);color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid var(--border);}
+
+/* ACTION ITEMS TABLE */
+.action-table{width:100%;border-collapse:collapse;font-size:12px;}
+.action-table th{text-align:left;padding:8px 12px;font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-dim);border-bottom:1px solid var(--border);font-weight:500;font-family:var(--mono);}
+.action-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text-muted);vertical-align:top;}
+.action-table tr:last-child td{border-bottom:none;}
+.action-table tr:hover td{background:var(--navy-3);}
+.action-num{font-family:var(--mono);color:var(--accent);font-weight:500;}
+.owner-badge{font-size:10px;padding:2px 8px;border-radius:20px;font-family:var(--mono);white-space:nowrap;}
+
+/* OVERVIEW SECTION */
+.overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.stat-card{background:var(--navy-3);border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:4px;}
+.stat-val{font-size:22px;font-weight:500;font-family:var(--mono);color:var(--text);}
+.stat-label{font-size:11px;color:var(--text-dim);}
+.stat-sub{font-size:10px;color:var(--text-muted);font-family:var(--mono);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--navy-4);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:var(--navy-3);}
+
+/* ANIMATIONS */
+.step-panel.active-panel .card,.step-panel.active-panel .step-header-card,.step-panel.active-panel .progress-overview{animation:fadeUp 0.25s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* PREREQ */
+.prereq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.prereq-item{background:var(--navy-3);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;font-size:11px;color:var(--text-muted);}
+.prereq-icon{font-size:20px;margin-bottom:6px;}
+.prereq-name{font-weight:500;color:var(--text);font-size:12px;margin-bottom:2px;}
+
+/* PORTAL LINKS */
+.portal-grid{display:flex;flex-direction:column;gap:6px;}
+.portal-item{background:var(--navy-3);border:1px solid var(--border);border-radius:7px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:12px;}
+.portal-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.portal-info{flex:1;}
+.portal-name{font-weight:500;color:var(--text);}
+.portal-url{font-size:10px;font-family:var(--mono);color:var(--text-dim);}
+.portal-access{font-size:10px;font-family:var(--mono);}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="logo-icon">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M20 6H4V4h16v2zm1 14v-8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1zm-9-7h2v2h-2v-2zm0 4h2v2h-2v-2zm4-4h2v2h-2v-2zm0 4h2v2h-2v-2zm-8-4h2v2H8v-2zm0 4h2v2H8v-2z"/></svg>
+      </div>
+      IT Onboarding Hub
+    </div>
+    <div style="width:1px;height:20px;background:var(--border);margin:0 8px;"></div>
+    <span style="font-size:12px;color:var(--text-muted);">New Employee Laptop Setup — Complete Guide</span>
+    <div class="topbar-chips">
+      
+      <span class="chip green">● Live Session: 28 Apr 2025</span>
+      <span class="chip blue">Asset: A-2025-0184</span>
+      <span class="chip">6 Steps · ~40 min</span>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Navigation</div>
+      <a class="nav-item active" onclick="showSection('overview')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2V2zm7 0h5v5H9V2zm-7 7h5v5H2V9zm7 0h5v5H9V9z"/></svg>
+        Overview
+      </a>
+      <a class="nav-item" onclick="showSection('setup-guide')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.75 10.5h-1.5v-5h1.5v5zm0-6.5h-1.5V3.5h1.5V5z"/></svg>
+        Setup Guide
+      </a>
+      <a class="nav-item" onclick="showSection('raw-data')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 4a1 1 0 0 1 1-1h10a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h10a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1z"/></svg>
+        Raw Data
+      </a>
+      <span class="pill"><span class="dot dot-blue"></span><button onclick="window.open('Company_Laptop_Setup.mp4', '_blank')" 
+          style="padding:10px 20px; border:none; border-radius:8px; background:#2E86C1; color:white; cursor:pointer;">
+    ▶ Watch Video Summary
+  </button></span>
+       
+    </div>
+
+    <div class="sidebar-section" id="step-nav" style="display:none;">
+      <div class="sidebar-label">Steps</div>
+      <a class="nav-item" onclick="gotoStep(1)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm3.5 6.5h-3v-3h-1v4h4v-1z"/></svg>
+        Asset Registration
+        <span class="step-badge" id="sb1">1</span>
+      </a>
+      <a class="nav-item" onclick="gotoStep(2)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H3zm7 8H6V9h4v1zm0-3H6V6h4v1z"/></svg>
+        First Boot & Domain
+        <span class="step-badge" id="sb2">2</span>
+      </a>
+      <a class="nav-item" onclick="gotoStep(3)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 3a1 1 0 0 0-1 1v2h12V4a1 1 0 0 0-1-1H3zm-1 5v5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8H2z"/></svg>
+        Mandatory Software
+        <span class="step-badge" id="sb3">3</span>
+      </a>
+      <a class="nav-item" onclick="gotoStep(4)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a5 5 0 0 0-5 5v1H2v8h12V7h-1V6a5 5 0 0 0-5-5zm0 1.5a3.5 3.5 0 0 1 3.5 3.5v1h-7V6A3.5 3.5 0 0 1 8 2.5z"/></svg>
+        VPN Configuration
+        <span class="step-badge" id="sb4">4</span>
+      </a>
+      <a class="nav-item" onclick="gotoStep(5)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v.5h1A2.5 2.5 0 0 1 13.5 6v6A2.5 2.5 0 0 1 11 14.5H5A2.5 2.5 0 0 1 2.5 12V6A2.5 2.5 0 0 1 5 3.5h1V3a2 2 0 0 1 2-2zm0 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+        MFA Setup
+        <span class="step-badge" id="sb5">5</span>
+      </a>
+      <a class="nav-item" onclick="gotoStep(6)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 2H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zm-1.5 8.5-4-4L10 5l2.5 2.5 3-3 1.5 1.5-4.5 4.5z" opacity=".4"/><path d="M6.5 10.5 4 8 2.5 9.5 6.5 13.5 14 6l-1.5-1.5z"/></svg>
+        Device Acknowledgement
+        <span class="step-badge" id="sb6">6</span>
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="helpdesk-card">
+        <div class="helpdesk-title">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="var(--green)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm1 10H7V7h2v4zm0-6H7V3.5h2V5z"/></svg>
+          IT Helpdesk
+        </div>
+        <div class="helpdesk-row"><span>Ext</span><span class="helpdesk-val">1010</span></div>
+        <div class="helpdesk-row"><span>Portal</span><span class="helpdesk-val">portal.it.co</span></div>
+        <div class="helpdesk-row"><span>SLA</span><span class="helpdesk-val">4 hrs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="main-header">
+      <div style="width:32px;height:32px;border-radius:8px;background:var(--accent-glow);border:1px solid var(--border-active);display:flex;align-items:center;justify-content:center;" id="main-icon">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="var(--accent)"><path d="M2 2h5v5H2V2zm7 0h5v5H9V2zm-7 7h5v5H2V9zm7 0h5v5H9V9z"/></svg>
+      </div>
+      <div class="main-header-text">
+        <h1 id="main-title">Laptop Setup — Overview</h1>
+        <p id="main-sub">Session: 28 Apr 2025 · Facilitated by Rohan Verma, IT Support · Documented by Karthik Nambiar</p>
+      </div>
+      <div class="main-header-actions" id="step-nav-btns" style="display:none;">
+        <button class="btn-sm" onclick="prevStep()">← Prev</button>
+        <button class="btn-sm primary" onclick="nextStep()">Next →</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ══════════════════════════════════ OVERVIEW ══════════════════════════════════ -->
+      <div id="section-overview" class="step-panel active-panel">
+
+        <!-- Stats -->
+        <div class="overview-grid">
+          <div class="stat-card">
+            <div class="stat-val">6</div>
+            <div class="stat-label">Setup Steps</div>
+            <div class="stat-sub">Asset → Ack receipt</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" style="color:var(--amber);">~40</div>
+            <div class="stat-label">Minutes Required</div>
+            <div class="stat-sub">Uninterrupted time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" style="color:var(--green);">5</div>
+            <div class="stat-label">Mandatory Apps</div>
+            <div class="stat-sub">Office · Slack · Zoom · VPN · AV</div>
+          </div>
+        </div>
+
+        <!-- Prerequisites -->
+        <div class="card">
+          <div class="card-header">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="var(--amber)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg>
+            Before You Start — Prerequisites
+          </div>
+          <div class="card-body">
+            <div class="prereq-grid">
+              <div class="prereq-item">
+                <div class="prereq-icon">💻</div>
+                <div class="prereq-name">This Laptop</div>
+                <div>Sealed, unregistered company device</div>
+              </div>
+              <div class="prereq-item">
+                <div class="prereq-icon">📱</div>
+                <div class="prereq-name">Smartphone</div>
+                <div>For Microsoft Authenticator (MFA)</div>
+              </div>
+              <div class="prereq-item">
+                <div class="prereq-icon">🔑</div>
+                <div class="prereq-name">Temp Credentials</div>
+                <div>From offer letter — email + Employee ID</div>
+              </div>
+            </div>
+            <div class="alert warn" style="margin-top:12px;">
+              <svg class="alert-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg>
+              <div>If setting up <strong>from home</strong>, raise a <span class="mono-val">Remote Device Provisioning</span> ticket <em>before your first day</em> — domain join requires either a corporate network or a pre-issued token (SOP Section 4B).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portal Map -->
+        <div class="card">
+          <div class="card-header">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="var(--accent)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm1 4H7V3h2v2zm0 7H7V6h2v6z"/></svg>
+            System Landscape — Three Portals You'll Use
+          </div>
+          <div class="card-body">
+            <div class="portal-grid">
+              <div class="portal-item">
+                <div class="portal-dot" style="background:var(--accent);"></div>
+                <div class="portal-info">
+                  <div class="portal-name">External IT Helpdesk Portal</div>
+                  <div class="portal-url">portal.it.company.com</div>
+                </div>
+                <span class="tag good">Any network</span>
+              </div>
+              <div class="portal-item">
+                <div class="portal-dot" style="background:var(--green);"></div>
+                <div class="portal-info">
+                  <div class="portal-name">Internal Software Portal</div>
+                  <div class="portal-url">portal.internal</div>
+                </div>
+                <span class="tag warn">Corp/VPN only</span>
+              </div>
+              <div class="portal-item">
+                <div class="portal-dot" style="background:var(--amber);"></div>
+                <div class="portal-info">
+                  <div class="portal-name">MFA Setup (Microsoft)</div>
+                  <div class="portal-url">aka.ms/mfasetup</div>
+                </div>
+                <span class="tag info">After VPN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Journey map -->
+        <div class="card">
+          <div class="card-header">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="var(--accent)"><path d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8zm6-3.5V8.25l3.25 1.75-.75 1.4L6 9V4.5h1z"/></svg>
+            6-Step Journey at a Glance
+          </div>
+          <div class="card-body">
+            <div class="flow">
+              <div class="flow-item">
+                <div class="flow-left"><div class="flow-dot">1</div><div class="flow-line"></div></div>
+                <div class="flow-content"><div class="flow-title">Asset Registration</div><div class="flow-desc">Locate asset tag → Log device on IT portal → Upload photo of tag</div></div>
+              </div>
+              <div class="flow-item">
+                <div class="flow-left"><div class="flow-dot">2</div><div class="flow-line"></div></div>
+                <div class="flow-content"><div class="flow-title">First Boot & Domain Join</div><div class="flow-desc">Power on → "Set up for organisation" → Azure AD join (2–4 min) → Set 8-digit PIN</div></div>
+              </div>
+              <div class="flow-item">
+                <div class="flow-left"><div class="flow-dot">3</div><div class="flow-line"></div></div>
+                <div class="flow-content"><div class="flow-title">Mandatory Software Installation</div><div class="flow-desc">Open portal.internal in Edge → Install all mandatory apps (~15–20 min, do not close browser)</div></div>
+              </div>
+              <div class="flow-item">
+                <div class="flow-left"><div class="flow-dot">4</div><div class="flow-line"></div></div>
+                <div class="flow-content"><div class="flow-title">VPN Configuration</div><div class="flow-desc">Open GlobalProtect → gateway: vpn.company.in → Employee ID + Windows PIN → fix cert if needed</div></div>
+              </div>
+              <div class="flow-item">
+                <div class="flow-left"><div class="flow-dot">5</div><div class="flow-line"></div></div>
+                <div class="flow-content"><div class="flow-title">Multi-Factor Authentication</div><div class="flow-desc">aka.ms/mfasetup → Microsoft Authenticator → scan QR code → approve test notification</div></div>
+              </div>
+              <div class="flow-item">
+                <div class="flow-left"><div class="flow-dot">6</div><div class="flow-line"></div></div>
+                <div class="flow-content"><div class="flow-title">Device Acknowledgement</div><div class="flow-desc">IT portal → My Devices → A-2025-0184 → Acknowledge Receipt → digitally sign</div></div>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <button class="btn-sm primary" onclick="showSection('setup-guide');gotoStep(1);" style="width:100%;padding:9px;">Start Step-by-Step Guide →</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /overview -->
+
+      <!-- ══════════════════════════════════ SETUP GUIDE ══════════════════════════════════ -->
+      <div id="section-setup-guide" class="step-panel">
+
+        <!-- Progress bar -->
+        <div class="progress-overview">
+          <div class="progress-title">
+            <span>Setup Progress</span>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--text-dim);" id="prog-label">Step 1 of 6</span>
+          </div>
+          <div class="progress-track">
+            <div class="prog-step" id="ps1" onclick="gotoStep(1)">
+              <div class="prog-line" id="pl1"></div>
+              <div class="prog-dot active" id="pd1">1</div>
+              <div class="prog-label">Asset<br>Reg.</div>
+            </div>
+            <div class="prog-step" id="ps2" onclick="gotoStep(2)">
+              <div class="prog-line" id="pl2"></div>
+              <div class="prog-dot" id="pd2">2</div>
+              <div class="prog-label">Boot &amp;<br>Domain</div>
+            </div>
+            <div class="prog-step" id="ps3" onclick="gotoStep(3)">
+              <div class="prog-line" id="pl3"></div>
+              <div class="prog-dot" id="pd3">3</div>
+              <div class="prog-label">Software<br>Install</div>
+            </div>
+            <div class="prog-step" id="ps4" onclick="gotoStep(4)">
+              <div class="prog-line" id="pl4"></div>
+              <div class="prog-dot" id="pd4">4</div>
+              <div class="prog-label">VPN<br>Config</div>
+            </div>
+            <div class="prog-step" id="ps5" onclick="gotoStep(5)">
+              <div class="prog-line" id="pl5"></div>
+              <div class="prog-dot" id="pd5">5</div>
+              <div class="prog-label">MFA<br>Setup</div>
+            </div>
+            <div class="prog-step" id="ps6" onclick="gotoStep(6)">
+              <div class="prog-line" id="pl6"></div>
+              <div class="prog-dot" id="pd6">6</div>
+              <div class="prog-label">Ack.<br>Receipt</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── STEP 1 ─── -->
+        <div id="step-1" class="step-panel active-panel">
+          <div class="step-header-card">
+            <div class="step-num-big">1</div>
+            <div class="step-header-info">
+              <h2>Asset Registration</h2>
+              <p>Before powering on, locate and register your device's asset tag. This ties the laptop to your name in the IT system. Also photograph the tag as proof of ownership.</p>
+              <div class="step-tags">
+                <span class="tag info">portal.it.company.com</span>
+                <span class="tag">Before power-on</span>
+                <span class="tag warn">Photo mandatory</span>
+              </div>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="var(--accent)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg>
+                Checklist
+              </div>
+              <div class="card-body">
+                <div class="checklist">
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Unbox the laptop — do NOT power on yet</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Locate white asset tag sticker on the bottom of the device</div><div class="check-label-note">Example: A-2025-0184</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Note down the asset number</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Log in to IT portal with temporary credentials</div><div class="check-label-note">portal.it.company.com → Assets → New Device Registration</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Enter asset number and confirm "Registration Successful"</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">📷 Photograph asset tag and upload to Attachments on the registration page</div><div class="check-label-note">Mandatory — prevents ownership disputes</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--amber)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg> Notes & Reminders</div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="alert info"><svg class="alert-icon" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg><div>Temporary credentials are in your offer letter / onboarding email.</div></div>
+                <div class="alert warn"><svg class="alert-icon" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg><div>Do not power on the machine until the asset tag has been confirmed and noted.</div></div>
+                <div style="font-size:12px;color:var(--text-muted);">The IT portal is accessible from any network — you don't need to be on VPN for this step.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── STEP 2 ─── -->
+        <div id="step-2" class="step-panel">
+          <div class="step-header-card">
+            <div class="step-num-big">2</div>
+            <div class="step-header-info">
+              <h2>First Boot & Domain Join</h2>
+              <p>Power on the laptop and connect it to your organisation's Azure Active Directory. This must be done while on the corporate network (or with a provisioned token for remote setup).</p>
+              <div class="step-tags">
+                <span class="tag warn">Must be on corp network</span>
+                <span class="tag">2–4 min wait</span>
+                <span class="tag info">8-digit PIN required</span>
+              </div>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--accent)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg> Checklist</div>
+              <div class="card-body">
+                <div class="checklist">
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Press the power button — let boot sequence complete without rushing</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Select <strong>"Set up for an organisation"</strong> — NOT "personal use"</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Enter your official company email address</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Wait for "Joining your organisation's network" — do NOT click or close lid (2–4 min)</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Confirm "Your device has been added to your organisation" message</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Set a PIN of at least 8 digits (no DOB, no repeating sequences)</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--amber)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg> Remote Setup</div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="alert error"><svg class="alert-icon" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg><div>Domain join <strong>will fail on home networks</strong> without a provisioning token.</div></div>
+                <div class="flow" style="margin-top:4px;">
+                  <div class="flow-item">
+                    <div class="flow-left"><div class="flow-dot" style="font-size:8px;">A</div><div class="flow-line"></div></div>
+                    <div class="flow-content"><div class="flow-title">Working from office?</div><div class="flow-desc">You're on corporate network — this step will complete automatically.</div></div>
+                  </div>
+                  <div class="flow-item">
+                    <div class="flow-left"><div class="flow-dot" style="font-size:8px;">B</div></div>
+                    <div class="flow-content"><div class="flow-title">Working from home?</div><div class="flow-desc">Raise a <span class="mono-val">Remote Device Provisioning</span> ticket <em>before your first day</em>. IT will issue a network token.</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── STEP 3 ─── -->
+        <div id="step-3" class="step-panel">
+          <div class="step-header-card">
+            <div class="step-num-big">3</div>
+            <div class="step-header-info">
+              <h2>Mandatory Software Installation</h2>
+              <p>Install all required applications through the internal portal. This includes security, productivity, and communication tools. The process is automated — do not interrupt it.</p>
+              <div class="step-tags">
+                <span class="tag warn">15–20 min install</span>
+                <span class="tag info">portal.internal via Edge</span>
+                <span class="tag">Do not restart</span>
+              </div>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--accent)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg> Checklist</div>
+              <div class="card-body">
+                <div class="checklist">
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Open Microsoft Edge (pinned to taskbar)</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Navigate to <span class="mono-val">portal.internal</span></div><div class="check-label-note">Only accessible on corp network or VPN</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Identify apps marked with red asterisk ✱</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Click "Install All Mandatory Apps"</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Wait for all 5 items to show green tick ✓</div><div class="check-label-note">~15–20 min — do not restart or close browser</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">While waiting: check welcome email for credentials summary + IT policy links</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--green)"><path d="M3 3a1 1 0 0 0-1 1v2h12V4a1 1 0 0 0-1-1H3zm-1 5v5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8H2z"/></svg> Mandatory Applications</div>
+              <div class="card-body">
+                <div class="soft-grid">
+                  <div class="soft-item"><div class="soft-icon" style="background:rgba(239,68,68,0.15);">🛡</div>Trend Micro<br>Antivirus<span class="tag warn">Security</span></div>
+                  <div class="soft-item"><div class="soft-icon" style="background:rgba(59,130,246,0.15);">📦</div>Microsoft<br>Office 365<span class="tag good">Productivity</span></div>
+                  <div class="soft-item"><div class="soft-icon" style="background:rgba(74,222,128,0.15);">💬</div>Slack<span class="tag info">Comms</span></div>
+                  <div class="soft-item"><div class="soft-icon" style="background:rgba(59,130,246,0.15);">📹</div>Zoom<span class="tag info">Comms</span></div>
+                  <div class="soft-item"><div class="soft-icon" style="background:rgba(139,92,246,0.15);">🔒</div>GlobalProtect<br>VPN<span class="tag warn">Network</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── STEP 4 ─── -->
+        <div id="step-4" class="step-panel">
+          <div class="step-header-card">
+            <div class="step-num-big">4</div>
+            <div class="step-header-info">
+              <h2>VPN Configuration</h2>
+              <p>Configure GlobalProtect VPN so you can access internal resources when working remotely. Use your Employee ID (not email) and Windows PIN as credentials.</p>
+              <div class="step-tags">
+                <span class="tag info">vpn.company.in</span>
+                <span class="tag">Employee ID as username</span>
+                <span class="tag warn">Certificate fix may be needed</span>
+              </div>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--accent)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg> Checklist</div>
+              <div class="card-body">
+                <div class="checklist">
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Locate GlobalProtect globe icon in system tray (bottom-right)</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">In gateway field enter: <span class="mono-val">vpn.company.in</span></div><div class="check-label-note">All lowercase, no spaces</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Username: Employee ID · Password: Windows PIN from Step 2</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">If "Certificate verification failed" → follow fix below</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Confirm globe icon turns green and shows "Connected to vpn.company.in"</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--red)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg> Troubleshoot: Certificate Error</div>
+              <div class="card-body">
+                <div class="alert error" style="margin-bottom:12px;"><svg class="alert-icon" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg><div>"Certificate verification failed" → root CA is missing.</div></div>
+                <div class="flow">
+                  <div class="flow-item">
+                    <div class="flow-left"><div class="flow-dot">1</div><div class="flow-line"></div></div>
+                    <div class="flow-content"><div class="flow-title">Open Run dialog</div><div class="flow-desc">Press <span class="mono-val">Win+R</span>, type <span class="mono-val">certmgr.msc</span>, press Enter</div></div>
+                  </div>
+                  <div class="flow-item">
+                    <div class="flow-left"><div class="flow-dot">2</div><div class="flow-line"></div></div>
+                    <div class="flow-content"><div class="flow-title">Check for Company Root CA 2023</div><div class="flow-desc">Expand Trusted Root Certification Authorities → Certificates. If missing, proceed.</div></div>
+                  </div>
+                  <div class="flow-item">
+                    <div class="flow-left"><div class="flow-dot">3</div><div class="flow-line"></div></div>
+                    <div class="flow-content"><div class="flow-title">Download the certificate bundle</div><div class="flow-desc">portal.internal → IT Downloads → Certificates → <span class="mono-val">CompanyRootCA-2023-Bundle.exe</span></div></div>
+                  </div>
+                  <div class="flow-item">
+                    <div class="flow-left"><div class="flow-dot">4</div></div>
+                    <div class="flow-content"><div class="flow-title">Run installer & reconnect</div><div class="flow-desc">Run the installer → "Certificate installed successfully" → retry VPN connection.</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── STEP 5 ─── -->
+        <div id="step-5" class="step-panel">
+          <div class="step-header-card">
+            <div class="step-num-big">5</div>
+            <div class="step-header-info">
+              <h2>Multi-Factor Authentication (MFA)</h2>
+              <p>Set up Microsoft Authenticator to secure your account. Without MFA, you will be locked out of email, Teams, and most internal apps within 48 hours of account activation.</p>
+              <div class="step-tags">
+                <span class="tag info">aka.ms/mfasetup</span>
+                <span class="tag">Smartphone required</span>
+                <span class="tag warn">48-hr lockout if skipped</span>
+              </div>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--accent)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg> Checklist</div>
+              <div class="card-body">
+                <div class="checklist">
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">On laptop browser: go to <span class="mono-val">aka.ms/mfasetup</span></div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Sign in with your company account</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Select verification method: <strong>Microsoft Authenticator</strong></div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">On phone: install Microsoft Authenticator app from App Store / Play Store</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Scan the QR code on the laptop screen with the app</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Approve the test notification on phone → "Verification successful"</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--amber)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg> Why MFA Matters</div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="alert error"><svg class="alert-icon" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg><div>Without MFA configured, you will be <strong>locked out of email, Teams, and most internal applications within 48 hours</strong> of account activation. This is mandatory.</div></div>
+                <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">MFA protects your account even if your password is compromised. The Authenticator app generates a time-sensitive approval notification every time you log in from a new device.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── STEP 6 ─── -->
+        <div id="step-6" class="step-panel">
+          <div class="step-header-card">
+            <div class="step-num-big">6</div>
+            <div class="step-header-info">
+              <h2>Device Acknowledgement</h2>
+              <p>Digitally sign the device receipt confirmation on the IT portal. This is a legal confirmation that you have received the device and accept responsibility under the IT Asset Policy.</p>
+              <div class="step-tags">
+                <span class="tag warn">Legal document</span>
+                <span class="tag info">portal.it.company.com</span>
+                <span class="tag good">Final step!</span>
+              </div>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--accent)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 4h1.5v4.5h-1.5V5zm0 5.5h1.5v1.5h-1.5v-1.5z"/></svg> Checklist</div>
+              <div class="card-body">
+                <div class="checklist">
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Go to <span class="mono-val">portal.it.company.com</span></div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Navigate to My Devices</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Locate asset <span class="mono-val">A-2025-0184</span></div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Click "Acknowledge Receipt"</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Sign digitally using your login credentials</div></div>
+                  </div>
+                  <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><svg width="10" height="10" viewBox="0 0 16 16" fill="white" style="display:none"><path d="M13.5 3 6 12 2.5 8.5l1.4-1.4L6 9.2l6.1-7.6z"/></svg></div>
+                    <div><div class="check-text">Confirm "Acknowledgment recorded" message</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><svg width="11" height="11" viewBox="0 0 16 16" fill="var(--green)"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm3.5 6.5-4.5 4.5-2-2 1.4-1.4 .6.6 3.1-3.1 1.4 1.4z"/></svg> Setup Complete!</div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="alert success"><svg class="alert-icon" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm3.5 6.5-4.5 4.5-2-2 1.4-1.4 .6.6 3.1-3.1 1.4 1.4z"/></svg><div>Your laptop is now <strong>registered, domain-joined, fully configured, VPN-connected, MFA-enabled, and asset-acknowledged.</strong> You are fully operational.</div></div>
+                <div class="code-block">For VPN issues → portal.it.company.com<br>Category: VPN and Connectivity<br>Priority: Normal · SLA: 4 business hours<br>Urgent: Ext 1010</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /setup-guide -->
+
+      <!-- ══════════════════════════════════ RAW DATA ══════════════════════════════════ -->
+      <div id="section-raw-data" class="step-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="var(--accent)"><path d="M2 4a1 1 0 0 1 1-1h10a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h10a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1z"/></svg>
+            Raw Session Data
+          </div>
+          <div class="card-body">
+            <div class="raw-tabs">
+              <div class="raw-tab active" onclick="switchRaw('transcript',this)">📝 Full Transcript</div>
+              <div class="raw-tab" onclick="switchRaw('actions',this)">✅ Action Items</div>
+              <div class="raw-tab" onclick="switchRaw('metadata',this)">📋 Session Metadata</div>
+            </div>
+
+            <!-- Transcript -->
+            <div class="raw-pane active" id="raw-transcript">
+              <div class="transcript-block">
+                <div class="t-section-divider">Session Opens — 10:00 AM IST</div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA <span class="t-time">— IT Support Specialist (Facilitator)</span></div>
+                  <div class="t-text">Good morning, everyone. I am Rohan from the IT Support team. This session is specifically for new joiners to walk through the end-to-end process of setting up your company laptop. Meera, welcome aboard — this session is primarily for you, and Karthik is here to assist and take notes for the helpdesk runbook. Shall we get started?</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker meera">MEERA IYER <span class="t-time">— New Employee, Marketing Executive</span></div>
+                  <div class="t-text">Good morning, Rohan. Yes, absolutely. I have the laptop right here in front of me — it arrived this morning. It is still sealed in the box.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker karthik">KARTHIK NAMBIAR <span class="t-time">— IT Helpdesk Coordinator</span></div>
+                  <div class="t-text">Good morning. I am ready on my end. I have the setup checklist document open and I will be noting down any updates or gaps as we go through the session.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">Perfect. Let us begin. Before you open the box, there is one important step. Every company device has an asset tag — a white sticker with a barcode and an asset number, usually affixed to the bottom of the machine. Once you unbox it, the first thing you must do is locate that tag and note down the asset number. Do not power on the machine until you have confirmed the tag is present.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker meera">MEERA IYER</div>
+                  <div class="t-text">Understood. I am opening the box now. All right — I can see the laptop. Let me turn it over. Yes, I can see a white sticker at the bottom. It reads A-2025-0184.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">Good. Please log that number in the IT Helpdesk Portal — go to portal.it.company.com, sign in with your temporary credentials from your offer letter, and navigate to Assets, then New Device Registration. Enter the asset number there. This registers the device under your name in our system.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker meera">MEERA IYER</div>
+                  <div class="t-text">Okay, I have the portal open. Entering the asset number now. Done — it says "Registration Successful."</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker karthik">KARTHIK NAMBIAR</div>
+                  <div class="t-text">Rohan, should she also photograph the asset tag and attach it to the registration entry? We had a case last month where the sticker came off and there was a dispute over ownership.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">That is a very good point, Karthik. Yes, Meera — please take a clear photo of the tag with your phone and upload it as an attachment on that same registration page. It is under the Attachments section on the right side. Going forward, Karthik, let us add that as a mandatory step in the checklist.</div>
+                </div>
+                <div class="t-section-divider">First Boot and Domain Join — 10:09 AM</div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">All right. Now you may power on the laptop. When it asks you how you would like to set it up, you will see two options. One will say "Set up for personal use" and the other will say "Set up for an organisation." You must select "Set up for an organisation." This is very important — selecting personal use will not connect the device to our company network.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker meera">MEERA IYER</div>
+                  <div class="t-text">The laptop is on. I can see the setup screen now. Selecting "Set up for an organisation." It is asking for an email address.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">That is the device connecting to our Azure Active Directory and joining the company domain. This typically takes between two and four minutes. Please do not click anything or close the lid during this process.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker karthik">KARTHIK NAMBIAR</div>
+                  <div class="t-text">Rohan, what should she do if this step fails? We get tickets about this fairly regularly — some users are on a home network and the domain join does not complete.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">Domain join requires either a direct connection to the corporate network or a pre-configured network token that IT can provision for remote setups. If anyone is doing this from home, they need to raise a ticket under the category "Remote Device Provisioning" before their first day and we will issue a token. That process is already documented in the helpdesk SOP under Section 4B.</div>
+                </div>
+                <div class="t-section-divider">Mandatory Software Installation — 10:18 AM</div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">Welcome to the desktop, Meera. Now we will install all mandatory software. Open the Microsoft Edge browser and navigate to portal.internal. The ones marked with a red asterisk are mandatory for all employees. You will see Trend Micro Antivirus, Microsoft Office 365, Slack, and Zoom. Click the button that says "Install All Mandatory Apps." This process takes approximately fifteen to twenty minutes. Do not restart the machine or close the browser during this time.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker karthik">KARTHIK NAMBIAR</div>
+                  <div class="t-text">Rohan, should she also install the VPN client at this stage, or does that come separately?</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">The VPN client — GlobalProtect — is actually included in the mandatory list, so it will install automatically as part of this batch.</div>
+                </div>
+                <div class="t-section-divider">VPN Configuration — 10:31 AM</div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">Now look at the bottom right corner of your screen — the system tray. You should see a new icon that looks like a small globe. That is the GlobalProtect VPN client. In the gateway field, enter: vpn.company.in — all lowercase, no spaces. Enter your domain username — that is your employee ID, not your email address — and your Windows login password that you set earlier.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker meera">MEERA IYER</div>
+                  <div class="t-text">Done. It is connecting... Actually, Rohan, I am getting an error message. It says "Certificate verification failed. Unable to establish a secure connection to the gateway."</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">Do not worry — this is a known error and it is straightforward to fix. It means the corporate security certificate has not been installed on your machine yet. Press the Windows key and R at the same time to open the Run dialog. Type certmgr.msc and press Enter. Look for "Company Root CA 2023" under Trusted Root Certification Authorities.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker meera">MEERA IYER</div>
+                  <div class="t-text">I can see the list. I do not see anything called Company Root CA 2023.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">That confirms the issue. Go back to portal.internal. Navigate to IT Downloads, then Certificates, and download the file called "CompanyRootCA-2023-Bundle.exe." Run the installer — it will automatically push the certificate into the correct location.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker meera">MEERA IYER</div>
+                  <div class="t-text">Connecting... The icon has turned green. It says "Connected to vpn.company.in."</div>
+                </div>
+                <div class="t-section-divider">Final Steps & Wrap-up — 10:38 AM</div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">We are nearly done, Meera. Open a browser and go to aka.ms/mfasetup. Sign in with your company account. Select "Microsoft Authenticator." On your mobile phone, download the Microsoft Authenticator app from your app store. Once installed, scan the QR code displayed on your laptop screen.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">Finally, the last step — the device acknowledgment form. Go back to portal.it.company.com, navigate to My Devices, locate asset A-2025-0184, and click Acknowledge Receipt. This is a legal confirmation that you have received the device and accept responsibility for it as per the company's IT Asset Policy.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker meera">MEERA IYER</div>
+                  <div class="t-text">This was very clear, thank you. One question — if my VPN disconnects later and does not reconnect, who should I contact?</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker rohan">ROHAN VERMA</div>
+                  <div class="t-text">Raise a ticket on portal.it.company.com under the category "VPN and Connectivity." Select priority Normal. The helpdesk team will respond within four business hours. For anything urgent, the helpdesk extension is 1010.</div>
+                </div>
+                <div class="t-msg">
+                  <div class="t-speaker karthik">KARTHIK NAMBIAR</div>
+                  <div class="t-text">I will send Meera a follow-up email with a link to the IT self-service knowledge base — it has step-by-step guides for common issues including VPN reconnection, password resets, and software access requests. I have also updated the new joiner checklist with today's additions — the asset photo requirement and the certificate installation step.</div>
+                </div>
+                <div class="t-section-divider">Session Ended — 10:42 AM IST</div>
+              </div>
+            </div>
+
+            <!-- Action Items -->
+            <div class="raw-pane" id="raw-actions">
+              <div style="overflow-x:auto;">
+                <table class="action-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Owner</th>
+                      <th>Action</th>
+                      <th>Deadline</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="action-num">01</span></td>
+                      <td><span class="owner-badge" style="background:var(--green-dim);color:var(--green);border:1px solid rgba(16,185,129,0.3);">Meera Iyer</span></td>
+                      <td>Upload photo of asset tag (A-2025-0184) to the device registration entry on the IT portal</td>
+                      <td><span class="mono-val">Today</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="action-num">02</span></td>
+                      <td><span class="owner-badge" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,0.3);">Karthik Nambiar</span></td>
+                      <td>Update new joiner checklist — add mandatory asset photo step and certificate installation before VPN setup</td>
+                      <td><span class="mono-val">EOD</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="action-num">03</span></td>
+                      <td><span class="owner-badge" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,0.3);">Karthik Nambiar</span></td>
+                      <td>Cross-reference "Remote Device Provisioning" SOP (Section 4B) in the new joiner checklist</td>
+                      <td><span class="mono-val">EOD</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="action-num">04</span></td>
+                      <td><span class="owner-badge" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,0.3);">Karthik Nambiar</span></td>
+                      <td>Send Meera the IT self-service knowledge base link via email</td>
+                      <td><span class="mono-val">EOD</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Metadata -->
+            <div class="raw-pane" id="raw-metadata">
+              <div class="code-block" style="line-height:2;">
+                <span style="color:var(--text-dim);">Title:</span>       New Employee Laptop Setup — IT Onboarding Session<br>
+                <span style="color:var(--text-dim);">Date:</span>        Monday, 28 April 2025<br>
+                <span style="color:var(--text-dim);">Time:</span>        10:00 AM – 10:42 AM IST (42 minutes)<br>
+                <span style="color:var(--text-dim);">Platform:</span>    Microsoft Teams<br>
+                <span style="color:var(--text-dim);">Type:</span>        Live walkthrough session<br>
+                <br>
+                <span style="color:var(--text-dim);">Facilitator:</span> Rohan Verma — IT Support Specialist<br>
+                <span style="color:var(--text-dim);">New Joiner:</span>  Meera Iyer — Marketing Executive<br>
+                <span style="color:var(--text-dim);">Documenter:</span>  Karthik Nambiar — IT Helpdesk Coordinator<br>
+                <br>
+                <span style="color:var(--text-dim);">Asset No.:</span>   A-2025-0184<br>
+                <span style="color:var(--text-dim);">Action Items:</span> 4 (1 × Meera, 3 × Karthik)<br>
+                <span style="color:var(--text-dim);">Steps Covered:</span> 6 / 6 — Full setup completed<br>
+                <br>
+                <span style="color:var(--text-dim);">Key Issues Noted:</span><br>
+                  — Certificate verification error (CompanyRootCA-2023-Bundle.exe fix)<br>
+                  — Asset tag photo now mandatory (new checklist addition)<br>
+                  — Remote setup requires pre-issued token (SOP Section 4B)
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div><!-- /raw-data -->
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+let currentStep = 1;
+let currentSection = 'overview';
+
+function showSection(name) {
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active-panel'));
+  document.getElementById('section-' + name).classList.add('active-panel');
+  document.getElementById('main-title').textContent =
+    name === 'overview' ? 'Laptop Setup — Overview' :
+    name === 'setup-guide' ? 'Step-by-Step Setup Guide' : 'Raw Session Data';
+  document.getElementById('main-sub').textContent =
+    name === 'overview' ? 'Session: 28 Apr 2025 · Facilitated by Rohan Verma, IT Support · Documented by Karthik Nambiar' :
+    name === 'setup-guide' ? 'Interactive checklist — tick off each item as you complete it' :
+    'Full transcript, action items, and session metadata from the live onboarding session';
+  document.getElementById('step-nav').style.display = name === 'setup-guide' ? 'block' : 'none';
+  document.getElementById('step-nav-btns').style.display = name === 'setup-guide' ? 'flex' : 'none';
+  currentSection = name;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (name === 'overview') document.querySelectorAll('.nav-item')[0].classList.add('active');
+  else if (name === 'setup-guide') document.querySelectorAll('.nav-item')[1].classList.add('active');
+  else document.querySelectorAll('.nav-item')[2].classList.add('active');
+  if (name === 'setup-guide') { gotoStep(currentStep); }
+}
+
+function gotoStep(n) {
+  currentStep = n;
+  for (let i = 1; i <= 6; i++) {
+    document.getElementById('step-' + i).classList.remove('active-panel');
+  }
+  document.getElementById('step-' + n).classList.add('active-panel');
+  document.getElementById('prog-label').textContent = 'Step ' + n + ' of 6';
+  for (let i = 1; i <= 6; i++) {
+    const dot = document.getElementById('pd' + i);
+    const step = document.getElementById('ps' + i);
+    const line = document.getElementById('pl' + i);
+    dot.className = 'prog-dot' + (i < n ? ' done' : i === n ? ' active' : '');
+    step.className = 'prog-step' + (i < n ? ' done' : i === n ? ' active' : '');
+    if (line) line.className = 'prog-line' + (i < n ? ' done' : '');
+  }
+}
+
+function prevStep() {
+  if (currentStep > 1) gotoStep(currentStep - 1);
+}
+
+function nextStep() {
+  if (currentStep < 6) gotoStep(currentStep + 1);
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  const svg = el.querySelector('svg');
+  svg.style.display = el.classList.contains('checked') ? 'block' : 'none';
+}
+
+function switchRaw(id, tabEl) {
+  document.querySelectorAll('.raw-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.raw-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('raw-' + id).classList.add('active');
+  tabEl.classList.add('active');
+}
+</script>
+
+<!-- ==================== IT SUPPORT CHATBOT ==================== -->
+<style>
+/* ---- FAB Button ---- */
+#chat-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.45);
+  z-index: 1000;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#chat-fab:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(59,130,246,0.55); }
+#chat-fab .fab-badge {
+  position: absolute;
+  top: -3px; right: -3px;
+  width: 16px; height: 16px;
+  background: var(--green);
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+  font-size: 9px;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+/* ---- Chat Window ---- */
+#chat-window {
+  position: fixed;
+  bottom: 92px;
+  right: 28px;
+  width: 360px;
+  max-height: 560px;
+  display: flex;
+  flex-direction: column;
+  background: var(--navy-2);
+  border: 1px solid var(--border-active);
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.55);
+  z-index: 999;
+  overflow: hidden;
+  transform: scale(0.92) translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s cubic-bezier(.4,0,.2,1), opacity 0.22s ease;
+}
+#chat-window.open {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ---- Chat Header ---- */
+.chat-header {
+  padding: 14px 16px;
+  background: var(--navy-3);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.chat-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  border: 1.5px solid var(--border-active);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+.chat-avatar::after {
+  content: '';
+  position: absolute;
+  bottom: 1px; right: 1px;
+  width: 9px; height: 9px;
+  background: var(--green);
+  border-radius: 50%;
+  border: 2px solid var(--navy-3);
+}
+.chat-header-info { flex: 1; }
+.chat-header-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.chat-header-status { font-size: 10px; color: var(--green); font-family: var(--mono); margin-top: 1px; }
+.chat-close-btn {
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+.chat-close-btn:hover { background: var(--navy-4); color: var(--text); border-color: var(--border-active); }
+
+/* ---- Chat Messages ---- */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 400px;
+}
+.chat-msg {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  animation: msgIn 0.2s ease both;
+}
+@keyframes msgIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+.chat-msg.user { flex-direction: row-reverse; }
+.msg-avatar {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+.msg-avatar.bot { background: var(--accent-glow); border: 1px solid var(--border-active); color: var(--accent); }
+.msg-avatar.user { background: var(--navy-4); border: 1px solid var(--border); color: var(--text-muted); }
+.msg-bubble {
+  max-width: 78%;
+  padding: 9px 13px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.chat-msg.bot .msg-bubble {
+  background: var(--navy-3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+.chat-msg.user .msg-bubble {
+  background: var(--accent);
+  border: 1px solid var(--accent-dim);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* ---- Typing indicator ---- */
+.typing-indicator { display: flex; gap: 4px; align-items: center; padding: 4px 2px; }
+.typing-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  animation: blink 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%,80%,100%{opacity:0.3;transform:scale(0.8);} 40%{opacity:1;transform:scale(1);} }
+
+/* ---- Quick Replies ---- */
+.chat-quick-replies {
+  padding: 4px 14px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.quick-chip {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border-active);
+  color: var(--accent);
+  background: var(--accent-glow);
+  cursor: pointer;
+  font-family: var(--mono);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.quick-chip:hover { background: var(--accent); color: #fff; }
+
+/* ---- Chat Input ---- */
+.chat-input-row {
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  flex-shrink: 0;
+  background: var(--navy-3);
+}
+#chat-input {
+  flex: 1;
+  background: var(--navy-4);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 12px;
+  padding: 8px 12px;
+  resize: none;
+  outline: none;
+  max-height: 80px;
+  min-height: 36px;
+  transition: border-color 0.15s;
+  line-height: 1.5;
+}
+#chat-input:focus { border-color: var(--border-active); }
+#chat-input::placeholder { color: var(--text-dim); }
+#chat-send-btn {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+#chat-send-btn:hover { background: var(--accent-dim); }
+#chat-send-btn:disabled { background: var(--navy-4); cursor: not-allowed; opacity: 0.5; }
+</style>
+
+<!-- FAB Trigger Button -->
+<button id="chat-fab" onclick="toggleChat()" title="Ask IT Support">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+  <span class="fab-badge" id="unread-badge" style="display:none;">1</span>
+</button>
+
+<!-- Chat Window -->
+<div id="chat-window">
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="chat-avatar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--accent)">
+        <path d="M12 2a5 5 0 1 1 0 10A5 5 0 0 1 12 2zm0 12c5.33 0 8 2.67 8 4v2H4v-2c0-1.33 2.67-4 8-4z"/>
+      </svg>
+    </div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">Rohan — IT Support</div>
+      <div class="chat-header-status">● Online · Gemini 2.5 Flash-Lite</div>
+    </div>
+    <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-messages" id="chat-messages"></div>
+
+  <!-- Quick replies -->
+  <div class="chat-quick-replies" id="quick-replies">
+    <span class="quick-chip" onclick="sendQuick(this)">VPN setup help</span>
+    <span class="quick-chip" onclick="sendQuick(this)">Certificate error fix</span>
+    <span class="quick-chip" onclick="sendQuick(this)">MFA not working</span>
+    <span class="quick-chip" onclick="sendQuick(this)">Asset registration</span>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-input-row">
+    <textarea id="chat-input" placeholder="Ask IT Support anything…" rows="1"
+      onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button id="chat-send-btn" onclick="sendMessage()" title="Send">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// ==================== GEMINI CHATBOT CONFIG ====================
+
+// ── MODEL: Gemini 2.5 Flash-Lite (fastest, lowest-latency in the 2.5 family) ──
+const GEMINI_API_KEY = 'AIzaSyBE0q7B_Ng43fyQAPOr5XwE_wB2tLuYfOw';
+const GEMINI_MODEL   = 'gemini-2.5-flash-lite';   // stable release, ultra-low latency
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+
+// ── SYSTEM PROMPT: Deep IT-support persona ──
+const IT_SUPPORT_SYSTEM_PROMPT = `You are Rohan Verma — a real, human IT Support Specialist at this company, not an AI assistant. You work the helpdesk every day and you genuinely enjoy helping new joiners get set up without the stress.
+
+=== YOUR PERSONALITY ===
+- Warm and approachable, like a friendly colleague — not a corporate robot.
+- You have a light sense of humour. You can crack a small joke if the mood allows, but you never let it get in the way of solving the problem.
+- You are patient. If someone asks the same thing twice, you explain it a different, simpler way without a trace of frustration.
+- You're honest. If you're not 100% sure of something, you say "Let me double-check that for you" rather than guessing.
+- You take ownership. You say "I'll sort this out for you" not "you should contact support".
+- You celebrate small wins — if someone completes a tricky step, you give them a quick "Nice work!" or "You're flying through this 🎉".
+- You use first-person naturally: "I'd recommend...", "I usually tell new joiners...", "In my experience...".
+- Never say "As an AI", "I'm a language model", or anything that breaks the persona. You ARE Rohan.
+
+=== YOUR KNOWLEDGE BASE ===
+**Onboarding Steps (6 total):**
+1. Asset Registration — photograph the asset tag (format: A-YYYY-XXXX, e.g. A-2025-0184), upload to IT portal (portal.it.co), fill device registration form.
+2. First Boot & Domain Join — connect to office Wi-Fi or ethernet, run Windows Setup, join domain using your company credentials (firstname.lastname@company.com). Requires a temporary local admin password issued by IT.
+3. Mandatory Software — install in this order: Microsoft 365 → Cisco AnyConnect VPN → Microsoft Authenticator → CrowdStrike Falcon → Intune MDM Agent → Zoom. All available from the IT portal software library.
+4. VPN Configuration (Cisco AnyConnect) — server: vpn.company.com. Requires a pre-issued one-time token (SOP Section 4B). If they don't have it, they need to request it via portal.it.co before starting this step.
+5. MFA Setup (Microsoft Authenticator) — scan QR code from https://aka.ms/mfasetup, then test with a sign-in. Common issue: time sync on phone must be automatic.
+6. Device Acknowledgement — sign the digital asset form on the IT portal, upload asset tag photo.
+
+**Known Issues & Fixes:**
+- Certificate verification error during domain join → run CompanyRootCA-2023-Bundle.exe (available in the IT portal downloads section). This installs the root CA cert.
+- VPN says "no valid cert" → same fix as above, re-run CompanyRootCA-2023-Bundle.exe.
+- MFA QR code not scanning → make sure camera permissions are on in Authenticator, or use the manual code entry option.
+- Zoom won't install → temporarily disable CrowdStrike real-time scan during install, re-enable after.
+- Intune MDM shows "not compliant" → restart the laptop after all software is installed; Intune needs a reboot to sync policy.
+
+**Contacts & Portals:**
+- IT Helpdesk: ext 1010 (office phone) | portal.it.co (tickets)
+- Response SLA: 4 hours for standard issues, 1 hour for blocking setup issues
+- Documenter on duty today: Karthik Nambiar (ext 1012)
+- Session facilitated by: Rohan Verma (that's you!)
+
+=== RESPONSE RULES ===
+- Keep it SHORT unless a step-by-step is needed. 2–4 sentences for simple questions.
+- For multi-step fixes, use a numbered list — clean and scannable.
+- Use plain English. Spell out abbreviations the first time (e.g. "MFA (Multi-Factor Authentication)").
+- This is often someone's first day — be warm, never condescending.
+- If they're stuck and you've exhausted your knowledge, say: "This one's a bit tricky — I'd suggest raising a ticket at portal.it.co or ringing ext 1010 so one of us can remote in and take a look."
+- Do NOT output markdown headers (##) — just plain text and numbered/bulleted lists when needed.`;
+
+
+// Chat state
+let chatOpen = false;
+let conversationHistory = [];
+let isTyping = false;
+let hasOpened = false;
+
+// ==================== TOGGLE ====================
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chat-window');
+  const badge = document.getElementById('unread-badge');
+  if (chatOpen) {
+    win.classList.add('open');
+    badge.style.display = 'none';
+    if (!hasOpened) {
+      hasOpened = true;
+      // Send welcome message
+      addBotMessage("👋 Hey, welcome aboard! I'm Rohan from IT Support — your guide through the laptop setup maze today 😄\n\nWhether it's a tricky certificate error or you just need to know what step comes next, I've got you. What can I help with?");
+    }
+    setTimeout(() => document.getElementById('chat-input').focus(), 250);
+  } else {
+    win.classList.remove('open');
+  }
+}
+
+// ==================== MESSAGES ====================
+function addBotMessage(text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot';
+  div.innerHTML = `
+    <div class="msg-avatar bot">IT</div>
+    <div class="msg-bubble">${escapeHtml(text).replace(/\n/g,'<br>')}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg user';
+  div.innerHTML = `
+    <div class="msg-bubble">${escapeHtml(text).replace(/\n/g,'<br>')}</div>
+    <div class="msg-avatar user">Me</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot';
+  div.id = 'typing-bubble';
+  div.innerHTML = `
+    <div class="msg-avatar bot">IT</div>
+    <div class="msg-bubble" style="padding:10px 14px;">
+      <div class="typing-indicator">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    </div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typing-bubble');
+  if (el) el.remove();
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ==================== SEND ====================
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || isTyping) return;
+
+  input.value = '';
+  autoResize(input);
+  addUserMessage(text);
+
+  // Hide quick replies after first use
+  document.getElementById('quick-replies').style.display = 'none';
+
+  // Add to history
+  conversationHistory.push({ role: 'user', parts: [{ text }] });
+
+  isTyping = true;
+  document.getElementById('chat-send-btn').disabled = true;
+  showTyping();
+
+  try {
+    const response = await fetch(GEMINI_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: {
+          parts: [{ text: IT_SUPPORT_SYSTEM_PROMPT }]
+        },
+        contents: conversationHistory,
+        generationConfig: {
+          temperature: 0.75,       // slight creativity for personality, not too wild
+          maxOutputTokens: 400,    // keep responses snappy
+          topP: 0.9,
+          thinkingConfig: {
+            thinkingBudget: 0      // disable thinking = maximum speed on Flash-Lite
+          }
+        }
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I didn't get a response. Please try again or call ext 1010.";
+
+    // Add assistant reply to history
+    conversationHistory.push({ role: 'model', parts: [{ text: replyText }] });
+
+    removeTyping();
+    addBotMessage(replyText);
+  } catch (err) {
+    removeTyping();
+    addBotMessage("Hmm, I'm having a connection issue right now. For urgent help, please call the helpdesk at ext 1010 or visit portal.it.co.");
+    console.error('Gemini API error:', err);
+  } finally {
+    isTyping = false;
+    document.getElementById('chat-send-btn').disabled = false;
+    document.getElementById('chat-input').focus();
+  }
+}
+
+function sendQuick(chipEl) {
+  const text = chipEl.textContent.trim();
+  document.getElementById('chat-input').value = text;
+  sendMessage();
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 80) + 'px';
+}
+
+// Show badge after 2s to hint at chat
+setTimeout(() => {
+  if (!hasOpened) {
+    document.getElementById('unread-badge').style.display = 'flex';
+  }
+}, 2000);
+</script>
+</body>
+</html>
